@@ -1,6 +1,9 @@
 ---
 import '../styles/kinetic.css';
 import '../styles/kinetic-theme.css';
+import '../styles/dos-orillas.css';
+import '../styles/dos-editorial.css';
+import { projectIndexCopy } from '../data/portfolio-content';
 import { getLangFromUrl, useTranslations } from '../services/i18n';
 
 type Locale = 'en' | 'es' | 'ja';
@@ -19,44 +22,42 @@ const { title, description = 'Airán Sánchez · Software developer', lang = get
 const t = useTranslations(lang);
 const pathWithoutLocale = Astro.url.pathname.replace(/^\/(en|es|ja)/, '') || '/';
 const isHome = pathWithoutLocale === '/';
+const applications = projectIndexCopy[lang].applications;
 const contactHref = isHome ? '#contact' : `/${lang}/#contact`;
 const languageHref = (locale: Locale) => languagePaths?.[locale] ?? `/${locale}${pathWithoutLocale}`;
 
 const copy = {
   es: {
-    navWork: 'Trabajo', navBlog: 'Blog', navPodcast: 'Podcast', navCv: 'CV', navContact: 'Contacto',
+    navBlog: 'Blog', navPodcast: 'Podcast', navCv: 'CV', navContact: 'Contacto',
     menu: 'Abrir menú', close: 'Cerrar menú', theme: 'Cambiar tema', nav: 'Navegación principal', drawerNav: 'Navegación móvil', language: 'Idioma',
     location: 'Canarias ↔ España ↔ Japón', portfolio: 'Portafolio · 2026',
-    footerKicker: 'Señal / 2026', footerDisplay: ['HABLEMOS.', 'CONSTRUYAMOS', 'ALGO LEGIBLE.'],
-    write: 'Escríbeme', colophon: 'Kinetic Type · 2026', top: 'Volver arriba',
-    projects: 'Proyectos', privacy: 'Privacidad', legal: 'Aviso legal', accessibility: 'Accesibilidad',
+    write: 'Escríbeme', top: 'Volver arriba',
+    privacy: 'Privacidad', legal: 'Aviso legal', accessibility: 'Accesibilidad',
     themeAuto: 'Automático', themeLight: 'Claro', themeDark: 'Oscuro', themeContrast: 'Alto contraste',
     search: 'Buscar', paletteTitle: 'IR A', paletteHint: 'Escribe para filtrar · Esc para cerrar', paletteEmpty: 'Nada coincide.', paletteNav: 'Secciones del sitio', paletteOpen: 'Abrir buscador',
   },
   en: {
-    navWork: 'Work', navBlog: 'Blog', navPodcast: 'Podcast', navCv: 'CV', navContact: 'Contact',
+    navBlog: 'Blog', navPodcast: 'Podcast', navCv: 'CV', navContact: 'Contact',
     menu: 'Open menu', close: 'Close menu', theme: 'Switch theme', nav: 'Main navigation', drawerNav: 'Mobile navigation', language: 'Language',
     location: 'Canary Islands ↔ Spain ↔ Japan', portfolio: 'Portfolio · 2026',
-    footerKicker: 'Signal / 2026', footerDisplay: ["LET'S TALK.", "LET'S BUILD", 'SOMETHING LEGIBLE.'],
-    write: 'Write to me', colophon: 'Kinetic Type · 2026', top: 'Back to top',
-    projects: 'Projects', privacy: 'Privacy', legal: 'Legal notice', accessibility: 'Accessibility',
+    write: 'Write to me', top: 'Back to top',
+    privacy: 'Privacy', legal: 'Legal notice', accessibility: 'Accessibility',
     themeAuto: 'System', themeLight: 'Light', themeDark: 'Dark', themeContrast: 'High contrast',
     search: 'Search', paletteTitle: 'GO TO', paletteHint: 'Type to filter · Esc to close', paletteEmpty: 'Nothing matches.', paletteNav: 'Site sections', paletteOpen: 'Open search',
   },
   ja: {
-    navWork: '仕事', navBlog: 'ブログ', navPodcast: 'ポッドキャスト', navCv: 'CV', navContact: 'お問い合わせ',
+    navBlog: 'ブログ', navPodcast: 'ポッドキャスト', navCv: 'CV', navContact: 'お問い合わせ',
     menu: 'メニューを開く', close: 'メニューを閉じる', theme: 'テーマを切り替える', nav: 'メインナビゲーション', drawerNav: 'モバイルナビゲーション', language: '言語',
     location: 'カナリア諸島 ↔ スペイン ↔ 日本', portfolio: 'ポートフォリオ · 2026',
-    footerKicker: 'シグナル / 2026', footerDisplay: ['話そう。', '作ろう。', '読めるものを。'],
-    write: 'メッセージを書く', colophon: 'Kinetic Type · 2026', top: '上へ戻る',
-    projects: 'プロジェクト', privacy: 'プライバシー', legal: '法的情報', accessibility: 'アクセシビリティ',
+    write: 'メッセージを書く', top: '上へ戻る',
+    privacy: 'プライバシー', legal: '法的情報', accessibility: 'アクセシビリティ',
     themeAuto: '自動', themeLight: 'ライト', themeDark: 'ダーク', themeContrast: 'ハイコントラスト',
     search: '検索', paletteTitle: '移動先', paletteHint: '入力で絞り込み · Escで閉じる', paletteEmpty: '一致する項目がありません。', paletteNav: 'サイトのセクション', paletteOpen: '検索を開く',
   },
 }[lang];
 
 const navItems = [
-  { href: isHome ? '#work' : `/${lang}/#work`, label: copy.navWork },
+  { href: `/${lang}/projects/`, label: applications },
   { href: `/${lang}/blog/`, label: copy.navBlog },
   { href: `/${lang}/podcast/`, label: copy.navPodcast },
   { href: `/${lang}/cv/`, label: copy.navCv },
@@ -64,14 +65,16 @@ const navItems = [
 ];
 
 const paletteItems = [
-  { href: isHome ? '#perfil' : `/${lang}/#perfil`, label: copy.navWork === 'Trabajo' ? 'Perfil' : lang === 'ja' ? 'プロフィール' : 'Profile', keywords: 'perfil about inicio profile home' },
+  { href: isHome ? '#perfil' : `/${lang}/#perfil`, label: lang === 'es' ? 'Perfil' : lang === 'ja' ? 'プロフィール' : 'Profile', keywords: 'perfil about inicio profile home' },
   { href: isHome ? '#practica' : `/${lang}/#practica`, label: lang === 'es' ? 'Práctica' : lang === 'ja' ? '仕事の姿勢' : 'Practice', keywords: 'practica systems práctica practice' },
   { href: isHome ? '#sobre-mi' : `/${lang}/#sobre-mi`, label: lang === 'es' ? 'Sobre mí' : lang === 'ja' ? '自己紹介' : 'About', keywords: 'sobre mi about perfil profile bio' },
-  { href: isHome ? '#work' : `/${lang}/#work`, label: copy.navWork, keywords: 'trabajo work proyectos projects japonesapp' },
+  { href: isHome ? '#work' : `/${lang}/#work`, label: applications, keywords: 'trabajo work aplicaciones apps loglens japonesapp' },
   { href: isHome ? '#escritura' : `/${lang}/#escritura`, label: copy.navBlog, keywords: 'blog escritura writing articulos articles' },
   { href: `/${lang}/podcast/`, label: copy.navPodcast, keywords: 'podcast techtulia episodios episodes' },
   { href: `/${lang}/cv/`, label: copy.navCv, keywords: 'cv curriculum experiencia experience stack' },
-  { href: `/${lang}/projects/`, label: copy.projects, keywords: 'proyectos projects indice index' },
+  { href: `/${lang}/projects/`, label: projectIndexCopy[lang].catalog, keywords: 'proyectos projects indice index' },
+  { href: isHome ? '#trayectoria' : `/${lang}/#trayectoria`, label: lang === 'es' ? 'Trayectoria' : lang === 'ja' ? '経歴' : 'Experience', keywords: 'trayectoria career experience' },
+  { href: isHome ? '#escucha' : `/${lang}/#escucha`, label: 'La Techtulia', keywords: 'escucha listen' },
   { href: isHome ? '#testimonio' : `/${lang}/#testimonio`, label: lang === 'es' ? 'Testimonio' : lang === 'ja' ? '推薦' : 'Recommendation', keywords: 'testimonio recomendacion recommendation' },
   { href: isHome ? '#actividad' : `/${lang}/#actividad`, label: lang === 'es' ? 'Actividad' : lang === 'ja' ? '活動' : 'Activity', keywords: 'actividad github activity' },
   { href: contactHref, label: copy.navContact, keywords: 'contacto contact email escribir' },
@@ -95,13 +98,13 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     />
     <link rel="preconnect" href="https://api.web3forms.com" crossorigin />
     {rssHref && <link rel="alternate" type="application/rss+xml" title={title} href={new URL(rssHref, Astro.site)} />}
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3f0e9" />
+    <meta name="theme-color" content="#faf8f1" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={title} />
@@ -114,7 +117,11 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
     <meta property="twitter:image" content={new URL(image, Astro.url)} />
     <script is:inline>
       (function () {
-        var stored = localStorage.getItem('theme') || 'auto';
+        var stored = 'auto';
+        try {
+          var preference = localStorage.getItem('theme');
+          if (['light', 'dark', 'contrast'].includes(preference)) stored = preference;
+        } catch (_) {}
         var dark = stored === 'dark' || (stored === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         var root = document.documentElement;
         if (dark) root.classList.add('dark');
@@ -122,37 +129,40 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
         root.dataset.theme = stored;
         root.style.colorScheme = dark ? 'dark' : 'light';
         root.classList.add('js');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', stored === 'contrast' ? '#ffffff' : dark ? '#10151d' : '#faf8f1');
       })();
     </script>
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
-  <body data-page="home" data-pagefind-body>
+  <body data-pagefind-body>
     <a class="skip-link" href="#main-content">{t('nav.skipToContent')}</a>
     <div class="progress" aria-hidden="true"><span></span></div>
 
     <header class="header" data-header>
       <div class="header__inner">
-        <a class="wordmark" href={`/${lang}/`} aria-label={`Airán Sánchez, ${t('nav.home')}`}>Airán Sánchez<span>.</span></a>
+        <a class="wordmark" href={`/${lang}/`} aria-label={`Airán Sánchez, ${t('nav.home')}`}>
+          <img src="/dos-orillas/airan.jpg" alt="" width="132" height="132" />
+          Airán Sánchez
+        </a>
 
         <nav class="nav" aria-label={copy.nav}>
           {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
 
         <div class="header__tools">
-          <div class="lang-switch lang-switch--header" role="group" aria-label={copy.language}>
-            {(['es', 'en', 'ja'] as Locale[]).map((locale, index) => (
-              <>
-                {index > 0 && <span class="sep" aria-hidden="true">/</span>}
-                <a
-                  class:list={['lang-link', { 'is-active': locale === lang }]}
-                  href={languageHref(locale)}
-                  hreflang={locale}
-                  lang={locale}
-                  aria-current={locale === lang ? 'true' : undefined}
-                >{locale.toUpperCase()}</a>
-              </>
-            ))}
-          </div>
+          <details class="lang-switch--header">
+            <summary aria-label={`${copy.language}: ${lang.toUpperCase()}`}>{lang.toUpperCase()}
+              <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m1 1 5 5 5-5" /></svg>
+            </summary>
+            <div class="dos-language-panel">
+              {(['es', 'en', 'ja'] as Locale[]).map((locale) => (
+                <a href={languageHref(locale)} hreflang={locale} lang={locale} aria-current={locale === lang ? 'true' : undefined}>
+                  {{ es: 'Español', en: 'English', ja: '日本語' }[locale]}
+                </a>
+              ))}
+            </div>
+          </details>
 
           <button class="icon-btn palette-trigger" type="button" data-palette-open aria-label={copy.paletteOpen} aria-keyshortcuts="Meta+K Control+K">
             <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
@@ -181,26 +191,23 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
     <slot />
 
     <footer class="footer">
-      <div class="shape-divider" data-shape-divider aria-hidden="true"></div>
       <div class="footer__inner">
-        <p class="footer__kicker">{copy.footerKicker}</p>
-        <p class="footer__display">{copy.footerDisplay.map((line) => <>{line}<br /></>)}</p>
         <div class="footer__row">
+          <a class="wordmark" href={`/${lang}/`}>Airán Sánchez</a>
           <div class="footer__links">
             <a href="mailto:airanschez0@gmail.com">Email</a>
-            <a href="https://github.com/AiranSchez" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/air%C3%A1n-s%C3%A1nchez-brito-415910145/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/AiranSchez" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/air%C3%A1n-s%C3%A1nchez-brito-415910145/" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={`/${lang}/cv/`}>CV</a>
             <a href={`/${lang}/blog/`}>{copy.navBlog}</a>
             <a href={`/${lang}/podcast/`}>{copy.navPodcast}</a>
-            <a href={`/${lang}/projects/`}>{copy.projects}</a>
+            <a href={`/${lang}/projects/`}>{applications}</a>
           </div>
           <a class="link" href={contactHref}>{copy.write}</a>
         </div>
         <div class="footer__colophon">
           <span>© 2026 Airán Sánchez</span>
           <span>{copy.location}</span>
-          <span>{copy.colophon}</span>
         </div>
         <div class="footer__legal">
           <a href={`/${lang}/privacy/`}>{copy.privacy}</a>
@@ -216,7 +223,7 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
     <dialog class="drawer" aria-label={copy.drawerNav}>
       <div class="drawer__panel">
         <div class="drawer__head">
-          <span class="wordmark">Airán Sánchez<span>.</span></span>
+          <span class="wordmark">Airán Sánchez</span>
           <button class="icon-btn" type="button" data-menu-close aria-label={copy.close}>
             <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
@@ -279,7 +286,7 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
       const themeButtons = document.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
-      const themeMenus = document.querySelectorAll<HTMLDetailsElement>('.theme-menu');
+      const themeMenus = document.querySelectorAll<HTMLDetailsElement>('.theme-menu, .lang-switch--header');
 
       const setTheme = (mode: string) => {
         const dark = mode === 'dark' || (mode === 'auto' && systemTheme.matches);
@@ -287,20 +294,25 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
         root.classList.toggle('contrast', mode === 'contrast');
         root.dataset.theme = mode;
         root.style.colorScheme = dark ? 'dark' : 'light';
-        localStorage.setItem('theme', mode);
-        const color = mode === 'contrast' ? '#ffffff' : dark ? '#0b0b0c' : '#f3f0e9';
+        try { localStorage.setItem('theme', mode); } catch {}
+        const color = getComputedStyle(root).getPropertyValue('--theme-color').trim();
+
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
         themeButtons.forEach((button) => {
           button.setAttribute('aria-pressed', String(button.dataset.themeSet === mode));
         });
       };
 
-      const currentTheme = () => localStorage.getItem('theme') || 'auto';
+      const currentTheme = () => root.dataset.theme || 'auto';
       setTheme(currentTheme());
       themeButtons.forEach((button) => {
         button.addEventListener('click', () => {
           setTheme(button.dataset.themeSet || 'auto');
-          button.closest<HTMLDetailsElement>('.theme-menu')?.removeAttribute('open');
+          const menu = button.closest<HTMLDetailsElement>('.theme-menu');
+          if (menu) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
         });
       });
       systemTheme.addEventListener('change', () => {
@@ -313,7 +325,11 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
       });
       document.addEventListener('keydown', (event) => {
         if (event.key !== 'Escape') return;
-        themeMenus.forEach((menu) => { menu.open = false; });
+        themeMenus.forEach((menu) => {
+          if (!menu.open) return;
+          menu.open = false;
+          if (menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+        });
       });
 
       const drawer = document.querySelector<HTMLDialogElement>('.drawer');
@@ -379,21 +395,14 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
         links.forEach((link) => link.addEventListener('click', () => palette.close()));
       }
 
-      const header = document.querySelector<HTMLElement>('.header');
       const progress = document.querySelector<HTMLElement>('.progress > span');
       const backTop = document.querySelector<HTMLButtonElement>('[data-back-top]');
-      let lastY = window.scrollY;
       let ticking = false;
 
       const onScroll = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (progress) progress.style.width = `${Math.min(100, Math.max(0, (window.scrollY / Math.max(1, max)) * 100))}%`;
-        if (header) {
-          if (window.scrollY > 120 && window.scrollY > lastY) header.classList.add('is-hidden');
-          else if (window.scrollY < lastY - 4 || window.scrollY < 40) header.classList.remove('is-hidden');
-        }
         backTop?.classList.toggle('is-visible', window.scrollY > 700);
-        lastY = window.scrollY;
         ticking = false;
       };
 

@@ -1,0 +1,475 @@
+/* Hallmark · Dos orillas, segunda parte · cuaderno, dial de radio y expediente
+ * Editorial · energía 2 / ritmo 3 / movimiento 1. La portada aprobada no se redefine.
+ */
+:root {
+  --dos-broadcast-bg: light-dark(#152d4b, #172a3c);
+  --dos-broadcast-ink: #faf8f1;
+  --dos-broadcast-link: #a7ebd9;
+  --dos-broadcast-rule: #7890a5;
+  --dos-editorial-width: min(90%, 77.5rem);
+  --dos-section-space: clamp(2rem, 4.5vw, 5rem);
+  --dos-page-title: clamp(2.75rem, 6.1vw, 6.2rem);
+  --dos-entry-title: clamp(1.5rem, 2.65vw, 2.65rem);
+}
+
+html.contrast {
+  --dos-broadcast-bg: var(--paper);
+  --dos-broadcast-ink: var(--ink);
+  --dos-broadcast-link: var(--signal);
+  --dos-broadcast-rule: var(--rule);
+}
+
+.dos-index-meta {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.dos-index-masthead h1,
+.dos-podcast h1,
+.dos-cv h1 {
+  margin: 0;
+  font: 400 var(--dos-page-title)/1.04 var(--display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.dos-article a:hover,
+.dos-blog a:hover,
+.dos-podcast a:hover,
+.dos-cv a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Portada: la pieza más reciente abre el cuaderno; el disco señala el bloque de escucha. */
+.dos-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5.2vw, 6rem);
+  margin-block: clamp(3rem, 5.5vw, 6rem) 0;
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+  border-top: 1.5px solid var(--ink);
+}
+
+.dos-reading-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-bottom: clamp(.75rem, 1.7vw, 1.5rem);
+}
+
+.dos-posts,
+.dos-profile-languages,
+.dos-profile-interests,
+.dos-article-list,
+.dos-podcast__year ol,
+.dos-cv__experience,
+.dos-cv__contact {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dos-posts li {
+  padding: clamp(.875rem, 1.4vw, 1.4rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.dos-posts time { color: var(--muted); font-size: .875rem; }
+.dos-posts h3 {
+  margin: .3rem 0 0;
+  font: 600 clamp(1.125rem, 1.55vw, 1.45rem)/1.23 var(--body);
+  overflow-wrap: anywhere;
+}
+
+.dos-posts__lead h3 {
+  font: 400 clamp(1.9rem, 3.5vw, 3.55rem)/1.04 var(--display);
+  letter-spacing: -.035em;
+}
+.dos-posts__lead p { margin: .75rem 0 0; max-width: 57ch; color: var(--muted); }
+
+.dos-home-podcast,
+.dos-podcast__edition {
+  border: 1px solid var(--dos-broadcast-rule);
+  background: var(--dos-broadcast-bg);
+  color: var(--dos-broadcast-ink);
+}
+
+.dos-home-podcast {
+  align-self: start;
+  padding: clamp(1.25rem, 2.5vw, 2.75rem);
+}
+
+.dos-home-podcast :focus-visible,
+.dos-podcast__edition :focus-visible { outline-color: var(--dos-broadcast-link); }
+
+.dos-home-podcast__label { margin: 0 0 1rem; font-size: .9rem; }
+
+.dos-home-podcast__identity {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.dos-home-podcast__identity img { width: 100%; height: auto; }
+.dos-home-podcast__identity h2 { font-size: clamp(2rem, 3.6vw, 3.8rem); }
+.dos-home-podcast__episode {
+  margin-top: 1.25rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--dos-broadcast-rule);
+}
+.dos-home-podcast__episode p { margin: 0; }
+.dos-home-podcast__episode p:first-child { margin-bottom: .45rem; font-weight: 600; }
+.dos-home-podcast__actions { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-top: .75rem; }
+.dos-home-podcast__actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dos-broadcast-link);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dos-section-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem 1.25rem;
+  margin-block: 0 var(--dos-section-space);
+  padding-block: .5rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.dos-section-index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); white-space: nowrap; }
+
+.dos-home .scene { width: var(--dos-width); padding-block: var(--dos-section-space); }
+.dos-home .scene__title {
+  margin-top: 0;
+  font-size: clamp(2.05rem, 4.15vw, 4.1rem);
+  line-height: 1.04;
+  text-transform: none;
+}
+.dos-home .scene__head { align-items: center; gap: 1rem; }
+.dos-home .about-scene { border-top: 0; padding-top: 0; }
+.dos-home .about-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  margin-top: 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.dos-profile-notes {
+  align-self: start;
+  padding: clamp(1.25rem, 2.6vw, 2.75rem);
+  background: var(--paper-2);
+}
+
+.dos-profile-notes h3 { margin: 0 0 .5rem; font: 400 var(--dos-entry-title)/1.1 var(--display); }
+.dos-profile-languages { margin-bottom: 1.5rem; }
+.dos-profile-languages li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.dos-profile-languages span, .dos-profile-interests { color: var(--muted); }
+.dos-profile-interests { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.dos-profile-notes button { margin-top: .75rem; }
+
+.dos-profile-notes button,
+.dos-quote button {
+  min-height: 44px;
+  padding: 0;
+  color: var(--signal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.dos-home .about-story .link {
+  color: var(--signal);
+  font: 600 1rem/1.3 var(--body);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.dos-home .journey-scene .scene__head { display: grid; text-align: left; }
+.dos-home .journey-scene .scene__body { margin: 0; text-align: left; }
+.dos-journey__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+  gap: clamp(1.5rem, 4vw, 4.25rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2.75rem);
+}
+.dos-home .career { margin: 0; }
+.dos-home .career li { display: block; padding: 0; }
+.dos-home .career summary {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, .25fr) minmax(0, .75fr) 1rem;
+  align-items: baseline;
+  gap: .5rem 1.25rem;
+  padding: .9rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.dos-home .career summary::-webkit-details-marker { display: none; }
+.dos-home .career summary::after { content: '+'; color: var(--signal); text-align: center; }
+.dos-home .career details[open] summary::after { content: '−'; }
+.dos-home .career summary:hover strong { color: var(--signal); }
+.dos-home .career__when,
+.dos-home .career__tech { font: .875rem/1.45 var(--body); letter-spacing: normal; }
+.career__role { display: grid; gap: .2rem; }
+.career__role strong { font-size: clamp(1.125rem, 1.7vw, 1.45rem); overflow-wrap: anywhere; }
+.career__role > span { color: var(--muted); }
+.dos-home .career__body { margin-inline-start: calc(25% + 1rem); padding-bottom: 1rem; }
+.dos-home .career__context { margin-top: 0; }
+.dos-home .capabilities { margin: 0; padding: 0; border: 0; }
+.dos-home .capabilities__head h3 { margin-top: 0; font-size: var(--dos-entry-title); text-transform: none; }
+.dos-home .capability-list { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+.dos-home .capability-list li { display: block; padding: .65rem 0; }
+.dos-home .capability-list p { font-family: var(--body); font-size: .9rem; }
+
+.dos-quote {
+  max-width: 66rem;
+  margin: 1.75rem 0 0;
+  padding: 0 0 0 clamp(1rem, 2.5vw, 2.75rem);
+  border-inline-start: 2px solid var(--signal);
+}
+
+.dos-quote blockquote {
+  max-width: 46ch;
+  margin: 0;
+  font: 400 clamp(1.45rem, 3vw, 2.85rem)/1.17 var(--display);
+  letter-spacing: -.025em;
+}
+.dos-quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 2rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+.dos-quote figcaption p { margin: .2rem 0; }
+.dos-quote figcaption a { color: var(--ink); font-weight: 700; }
+.dos-home .activity-panel { padding: 1.5rem 0 0; border: 0; background: none; }
+.dos-home .activity-stats > div { background: none; }
+
+.dos-home .contact-scene {
+  padding: clamp(1.5rem, 4.5vw, 4.5rem);
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+
+.dos-home .contact-grid { align-items: start; margin: 0; }
+.dos-contact__copy p { max-width: 39ch; color: var(--muted); }
+.dos-contact__mail {
+  display: inline-block;
+  color: var(--signal);
+  font-size: clamp(1rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dos-contact__social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.dos-contact__social a { display: inline-flex; align-items: center; min-height: 44px; }
+.dos-home .contact-grid .field { background: var(--paper); }
+
+/* Blog: una apertura, seguida por filas con fecha, tema y duración. */
+.dos-blog, .dos-cv, .dos-podcast { width: var(--dos-editorial-width); padding-block: var(--dos-section-space) 0; }
+
+.dos-index-masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  padding-bottom: clamp(1.25rem, 2.7vw, 3rem);
+}
+
+.dos-index-masthead p {
+  max-width: 57ch;
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.7vw, 1.45rem);
+}
+
+.dos-index-masthead a,
+.dos-cv__downloads a,
+.dos-play,
+.dos-cv__talk a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--signal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dos-blog .index-filter { align-items: center; border-top-color: var(--ink); }
+.dos-blog .index-filter__tabs { gap: .25rem clamp(.75rem, 1.9vw, 1.75rem); }
+.dos-blog .index-filter__tab { min-height: 44px; white-space: nowrap; }
+.dos-blog .index-filter__tab span { font: .75rem/1 var(--body); }
+.dos-blog :is(.year-filter, .year-filter select, .tag-active, .text-filter, .filter-count) {
+  font: .875rem/1.4 var(--body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.dos-blog .index-filter__tools { justify-content: flex-start; }
+.dos-blog :is(.year-filter select, .tag-active, .text-filter) { min-height: 44px; }
+
+.dos-blog .article-lead {
+  grid-template-columns: minmax(8.5rem, .23fr) minmax(0, .77fr);
+  align-items: baseline;
+  gap: .6rem clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+}
+.dos-blog .article-lead__title {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.2vw, 4.2rem);
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+
+.dos-blog .article-lead__description { font-size: 1.0625rem; }
+.dos-blog-results { scroll-margin-top: 1rem; }
+
+.dos-article-list li,
+.dos-cv__experience li {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, .23fr) minmax(0, .77fr);
+  gap: .6rem clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(1rem, 2.2vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+}
+.dos-article-list__meta { display: grid; align-content: start; gap: .3rem; color: var(--muted); font-size: .875rem; }
+.dos-article-list li h2 { margin: 0; font: 400 var(--dos-entry-title)/1.1 var(--display); overflow-wrap: anywhere; }
+.dos-article-list li p { max-width: 65ch; margin: .45rem 0 0; font-size: 1rem; }
+.dos-blog .pagination button { min-width: 44px; min-height: 44px; }
+
+.dos-article .article-hero { max-width: 54rem; padding-top: clamp(1.5rem, 3.25vw, 3.5rem); }
+.dos-article .article-title {
+  max-width: 22ch;
+  margin-top: .65rem;
+  font-size: clamp(2.35rem, 5.4vw, 5.6rem);
+  line-height: 1.04;
+  text-transform: none;
+}
+.dos-article .article-deck { font-size: clamp(1.075rem, 1.65vw, 1.4rem); }
+.dos-article-topics { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.dos-article-topics a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; color: var(--signal); }
+.dos-article .article-body { width: min(100%, 68ch); color: var(--ink); }
+
+/* Podcast: una sola portada, un episodio destacado y un archivo cronológico. */
+.dos-podcast__edition { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.dos-podcast__masthead,
+.dos-podcast__latest { padding: clamp(1.25rem, 3vw, 3.5rem); }
+.dos-podcast__masthead {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+}
+.dos-podcast__masthead img { width: 100%; height: auto; }
+.dos-podcast__masthead h1 { font-size: clamp(2.5rem, 4.7vw, 5rem); }
+.dos-podcast__masthead p { margin: .55rem 0; }
+.dos-podcast__latest { align-content: center; border-inline-start: 1px solid var(--dos-broadcast-rule); }
+.dos-podcast__latest h2 {
+  margin: .3rem 0 .75rem;
+  font: 400 clamp(1.8rem, 3.1vw, 3.05rem)/1.08 var(--display);
+}
+.dos-podcast__latest p { margin: .5rem 0; }
+.dos-podcast__latest .dos-index-meta { color: inherit; }
+.dos-podcast__latest .dos-play { color: var(--dos-broadcast-link); }
+.dos-play { text-decoration: underline; text-underline-offset: .22em; }
+.dos-podcast__archive { margin-top: var(--dos-section-space); }
+.dos-podcast__archive > h2,
+.dos-cv__section h2 { margin: 0; font: 400 var(--dos-title)/1.08 var(--display); letter-spacing: -.038em; overflow-wrap: anywhere; }
+.dos-podcast__year {
+  display: grid;
+  grid-template-columns: minmax(7rem, .17fr) minmax(0, .83fr);
+  gap: .75rem 1.75rem;
+  margin-top: clamp(1.1rem, 2.2vw, 2.25rem);
+  border-top: 1px solid var(--ink);
+}
+.dos-podcast__year > h3 { margin: 1rem 0 0; font: 400 var(--dos-entry-title)/1.1 var(--display); }
+.dos-podcast__year li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.dos-podcast__year li h4 { margin: .2rem 0 .35rem; font: 400 var(--dos-entry-title)/1.1 var(--display); }
+.dos-podcast__year li p { max-width: 70ch; margin: 0; color: var(--muted); }
+
+/* CV: cabecera breve, descargas a mano, cronología que se puede leer sin scripts. */
+.dos-cv__masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding-bottom: clamp(1.5rem, 3.25vw, 3rem);
+  border-bottom: 1px solid var(--ink);
+}
+.dos-cv h1 { font-size: clamp(2.75rem, 5vw, 5.2rem); }
+.dos-cv__role { margin: .6rem 0; font-size: clamp(1.25rem, 2.5vw, 2rem); }
+.dos-cv__summary { max-width: 60ch; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.dos-cv__downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
+.dos-cv__downloads .dos-cv__pdf { padding-inline: 1rem; background: var(--signal); color: var(--signal-ink); }
+.dos-cv__layout { display: grid; grid-template-columns: minmax(9rem, .17fr) minmax(0, .83fr); gap: 1.5rem 2rem; margin-top: 1.5rem; }
+.dos-cv__index { position: sticky; top: 1rem; align-self: start; display: grid; }
+.dos-cv__index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--signal); white-space: nowrap; }
+.dos-cv__section { padding-bottom: var(--dos-section-space); }
+.dos-cv__section h2 { margin-bottom: 1rem; }
+.dos-cv__experience { border-top: 1px solid var(--rule); }
+.dos-cv__dates { display: grid; align-content: start; gap: .25rem; color: var(--muted); font-size: .875rem; }
+.dos-cv__experience h3,
+.dos-cv__talk h3 { margin: 0; font: 400 var(--dos-entry-title)/1.1 var(--display); overflow-wrap: anywhere; }
+.dos-cv__experience p, .dos-cv__talk p { max-width: 69ch; margin: .45rem 0 0; }
+.dos-cv__experience .dos-cv__company { color: var(--signal); }
+.dos-cv .skills li { grid-template-columns: minmax(0, .32fr) minmax(0, .68fr); gap: .25rem 1.25rem; align-items: baseline; }
+.dos-cv .skills h3 { font: 600 1.1rem/1.25 var(--body); text-transform: none; }
+.dos-cv .skills p { margin: 0; font: .95rem/1.5 var(--body); }
+.dos-cv .language-list { margin: 0; }
+.dos-cv__contact { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.dos-cv__contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--signal); overflow-wrap: anywhere; }
+
+@media (max-width: 55rem) {
+  .dos-reading,
+  .dos-journey__grid,
+  .dos-podcast__edition,
+  .dos-cv__layout { grid-template-columns: minmax(0, 1fr); }
+  .dos-reading { gap: 1.5rem; }
+  .dos-home-podcast__identity { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }
+  .dos-podcast__latest { border-inline-start: 0; border-top: 1px solid var(--dos-broadcast-rule); }
+  .dos-podcast__masthead { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
+  .dos-cv__index { position: static; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; border-bottom: 1px solid var(--rule); }
+}
+
+@media (max-width: 43rem) {
+  .dos-home .about-grid,
+  .dos-blog .article-lead,
+  .dos-article-list li,
+  .dos-podcast__year,
+  .dos-cv__experience li,
+  .dos-cv .skills li { grid-template-columns: minmax(0, 1fr); }
+  .dos-home .career summary { grid-template-columns: minmax(0, 1fr) 1rem; }
+  .dos-home .career summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .dos-home .career__body { margin-inline-start: 0; }
+  .dos-podcast__year li { grid-template-columns: minmax(0, 1fr); }
+  .dos-podcast__year .dos-play { justify-self: start; }
+  .dos-podcast__masthead { grid-template-columns: minmax(0, 5rem) minmax(0, 1fr); }
+}
+
+@media (max-width: 24rem) {
+  .dos-home-podcast__identity { grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr); }
+  .dos-podcast__masthead h1 { font-size: 2.125rem; }
+  .dos-blog .index-filter__tab span { display: none; }
+}

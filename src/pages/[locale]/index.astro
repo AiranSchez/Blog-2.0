@@ -1,12 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import KineticLayout from '../../layouts/KineticLayout.astro';
-import profileImage from '../../assets/images/profile/DSC01235.jpg';
 import { getLangFromUrl, useTranslations } from '../../services/i18n';
 import { articlePath } from '../../features/blog/routes';
 import { loadPodcastEpisodes } from '../../services/podcast';
-import { readingMinutes } from '../../services/reading-time';
+import { projectIndexCopy } from '../../data/portfolio-content';
+import SelectedWorkSection from '../../components/home/SelectedWorkSection.astro';
 import { getGithubActivity } from '../../server/github-activity';
 import KineticTestimonial from '../../components/home/KineticTestimonial.astro';
 import KineticActivity from '../../components/home/KineticActivity.astro';
@@ -26,116 +25,93 @@ export function getStaticPaths() {
 type Locale = 'en' | 'es' | 'ja';
 const lang = getLangFromUrl(Astro.url) as Locale;
 const t = useTranslations(lang);
+const applications = projectIndexCopy[lang];
 
 const copy = {
   es: {
     seoTitle: 'Airán Sánchez · Desarrollador de software',
-    seoDescription: 'Desarrollador de software entre datos, web y sistemas. Perfil, JaponesApp, escritura, podcast y contacto.',
-    heroType: 'Desarrollador de software // Datos · Web · Sistemas',
-    cv: 'Ver CV', work: 'Ver trabajo', company: 'LeanMind · Next Digital', location: 'Canarias ↔ España ↔ Japón', since: 'Desde 2020', years: 'años construyendo', scroll: 'Scroll para transmitir',
-    portraitAlt: 'Airán Sánchez',
-    pinPrefix: 'CONSTRUYO SISTEMAS QUE EL EQUIPO PUEDE ', pinWords: 'ENTENDER.|OPERAR.|EVOLUCIONAR.', pinCaption: 'Datos, web y sistemas. Entiendo el problema, conecto las piezas y construyo con el equipo. Me importa que el sistema se pueda mantener y explicar.', pinIndex: ['Entender', 'Operar', 'Evolucionar'],
-    aboutKicker: 'Perfil · Sobre mí',
-    aboutTitle: 'SOBRE MÍ.',
-    aboutBody: 'Desarrollador de software entre datos, web y sistemas. Me importa que el trabajo se entienda y se pueda mantener.',
-    aboutLead: 'Me muevo entre disciplinas cuando el problema lo necesita. El stack es un medio, no una identidad.',
+    seoDescription: 'Airán Sánchez, desarrollador en LeanMind. LogLens, JaponesApp, artículos y La Techtulia.',
+    headline: ['Soy de Tenerife.', 'Programo desde'],
+    city: 'Tokio.',
+    role: 'Desarrollador de software en LeanMind.',
+    writing: 'Del blog', archive: 'Ver el blog', podcast: 'Podcast', listen: 'Escuchar', allPodcast: 'Ver el podcast',
+    aboutKicker: 'Perfil',
+    aboutTitle: 'Sobre mí',
+    aboutLead: 'Me importa que el equipo pueda entender, operar y mejorar el software que construimos.',
     aboutOne: 'Soy desarrollador de software y disfruto <strong>moviéndome entre disciplinas</strong> cuando el problema lo necesita. He trabajado con datos, producto web, backend, infraestructura y herramientas internas.',
     aboutTwo: 'Desde 2020 trabajo en LeanMind, donde he aprendido en contextos muy distintos: <strong>procesamiento de datos</strong> en Clarity.ai, una plataforma tecnológica confidencial, <strong>modernización de facturación</strong> en Voxel, iniciativas internas y, actualmente, desarrollo full stack para Next Digital.',
     aboutThree: 'Me interesa convertir sistemas complejos en software que un equipo pueda <strong>entender, mantener y mejorar</strong>. Fuera del código, escribo, comparto lo que aprendo y participo en conversaciones sobre cómo construir mejor.',
     aboutCta: 'Leer el CV completo',
-    aboutCopy: 'Copiar',
+    aboutCopy: 'Copiar perfil',
+    aboutInterests: 'Temas que me interesan',
     aboutCopied: 'Copiado',
     aboutRole: 'Desarrollador de software',
+    location: 'Canarias ↔ España ↔ Japón',
     aboutFocus: ['datos', 'producto web', 'sistemas'],
     interests: ['Datos', 'Producto web', 'Backend', 'Infraestructura', 'Herramientas internas', 'Testing', 'Mentoría', 'Escritura', 'Podcast'],
-    railTitle: 'JAPONESAPP Y COSAS REALES.', railIntro: 'Un caso con grabación real, decisiones y límites. Sin casos inventados.', railHint: 'Desliza para ver las cuatro tarjetas →',
-    workMeta: ['Prototipo móvil', 'La idea', 'El trabajo', 'Los límites'],
-    workTitles: ['JaponesApp', 'Estudiar con datos locales.', 'Repasar con criterio.', 'Un prototipo, no una promesa.'],
-    workBodies: ['Una app para estudiar kanjis y vocabulario, practicar y ver cómo avanza el aprendizaje. Grabación real del simulador, sin audio.', 'SQLite mantiene las tarjetas y el progreso en el dispositivo. El estudio no necesita una cuenta ni un servidor propio.', 'Un motor nativo en C++ usa FSRS-5 para planificar la repetición espaciada. La interfaz se construye con React Native y TypeScript.', 'La grabación muestra navegación y progreso, no valida toda la aplicación. No hay descarga pública ni métricas de usuarios.'],
-    openCase: 'Abrir caso', videoAlt: 'Grabación real de JaponesApp',
-    imageAlts: ['Pantalla real de JaponesApp con los tres modos de estudio', 'Pantalla real de Kanjis N5 con la cuadrícula de kanjis', 'Pantalla real de Kanjis N5 con el estado de aprendizaje'],
-    writingTitle: 'ESCRIBO SOBRE EL OFICIO. SOFTWARE, TESTING, EQUIPOS.', writingLede: 'Un cuaderno de trabajo, no un blog de anuncios.', highlighter: 'Sin atajos.', reading: 'Leer artículo', archive: 'Ver el archivo',
-    listeningTitle: 'CONVERSACIONES SIN PRISA.', listeningBody: 'Tecnología, trabajo y las historias que aparecen entre ambos. Sin guion y sin prisa.', listen: 'Escuchar', durationTip: 'Duración del episodio', prev: 'Episodio anterior', next: 'Episodio siguiente', allPodcast: 'Ver el podcast',
-    journeyTitle: 'DE LOS DATOS AL PRODUCTO.', journeyBody: 'En LeanMind desde 2020. Datos, backend, producto web y gestión interna. Lo que conecta esos proyectos es la forma de trabajar.', journeyCta: 'Ver el CV completo',
-    contactTitle: '¿HABLAMOS?', contactBody: 'Un proyecto, una oportunidad para trabajar juntos o algo que quieras compartir. Escríbeme y te respondo personalmente.', contactLede: 'Correo directo. Sin formularios que se pierdan.', email: 'Correo', formName: 'Nombre', formEmail: 'Correo', formMessage: 'Mensaje', formSubmit: 'Enviar mensaje', formNote: 'Respuesta personal.',
+    journeyTitle: 'Trayectoria', journeyBody: 'En LeanMind desde 2020. Datos, backend, producto web y gestión interna. Lo que conecta esos proyectos es la forma de trabajar.', journeyCta: 'Ver el CV completo',
+    contactTitle: 'Contacto', contactBody: 'Un proyecto, una oportunidad para trabajar juntos o algo que quieras compartir. Escríbeme y te respondo personalmente.', formName: 'Nombre', formEmail: 'Correo', formMessage: 'Mensaje', formSubmit: 'Enviar mensaje', formNote: 'Respuesta personal.',
     railLabels: ['Perfil', 'Práctica', 'Sobre mí', 'Trabajo', 'Blog', 'Podcast', 'Trayectoria', 'Testimonio', 'Actividad', 'Contacto'],
-    allProjects: 'Ver todos los proyectos', languages: 'Idiomas', capabilitiesKicker: 'Capacidades', capabilitiesTitle: 'CINCO ÁREAS, UN MISMO OFICIO.', capabilitiesBody: 'No es una lista de logos: es dónde he trabajado y qué sé hacer con ello.',
+    languages: 'Idiomas', capabilitiesTitle: 'Capacidades',
     railAria: 'Secciones de la página',
-    episodeWord: 'Episodio',
     formAria: 'Formulario de contacto',
     closePlayer: 'Cerrar reproductor',
   },
   en: {
     seoTitle: 'Airán Sánchez · Software developer',
-    seoDescription: 'Software developer across data, web and systems. Profile, JaponesApp, writing, podcast and contact.',
-    heroType: 'Software developer // Data · Web · Systems',
-    cv: 'View CV', work: 'View work', company: 'LeanMind · Next Digital', location: 'Canary Islands ↔ Spain ↔ Japan', since: 'Since 2020', years: 'years building', scroll: 'Scroll to transmit',
-    portraitAlt: 'Airán Sánchez',
-    pinPrefix: 'I BUILD SYSTEMS THE TEAM CAN ', pinWords: 'UNDERSTAND.|OPERATE.|EVOLVE.', pinCaption: 'Data, web and systems. I understand the problem, connect the pieces and build with the team. I care that the system can be maintained and explained.', pinIndex: ['Understand', 'Operate', 'Evolve'],
-    aboutKicker: 'Profile · About',
-    aboutTitle: 'ABOUT ME.',
-    aboutBody: 'Software developer across data, web and systems. I care that the work can be understood and maintained.',
-    aboutLead: 'I move between disciplines when the problem needs it. The stack is a means, not an identity.',
+    seoDescription: 'Airán Sánchez, software developer at LeanMind. LogLens, JaponesApp, articles and La Techtulia.',
+    headline: ['I’m from Tenerife.', 'I code from'],
+    city: 'Tokyo.',
+    role: 'Software developer at LeanMind.',
+    writing: 'From the blog', archive: 'View the blog', podcast: 'Podcast', listen: 'Listen', allPodcast: 'View the podcast',
+    aboutKicker: 'Profile',
+    aboutTitle: 'About me',
+    aboutLead: 'I want teams to understand, run and improve the software we build.',
     aboutOne: 'I am a software developer and I enjoy <strong>moving between disciplines</strong> when the problem calls for it. I have worked with data, web product, backend, infrastructure and internal tools.',
     aboutTwo: 'I have worked at LeanMind since 2020, learning in very different contexts: <strong>data processing</strong> at Clarity.ai, a confidential technology platform, <strong>billing modernisation</strong> at Voxel, internal initiatives and, currently, full-stack development for Next Digital.',
     aboutThree: 'I care about turning complex systems into software a team can <strong>understand, maintain and improve</strong>. Outside code, I write, share what I learn and take part in conversations about building better.',
     aboutCta: 'Read the full CV',
-    aboutCopy: 'Copy',
+    aboutCopy: 'Copy profile',
+    aboutInterests: 'Topics I care about',
     aboutCopied: 'Copied',
     aboutRole: 'Software developer',
+    location: 'Canary Islands ↔ Spain ↔ Japan',
     aboutFocus: ['data', 'web product', 'systems'],
     interests: ['Data', 'Web product', 'Backend', 'Infrastructure', 'Internal tools', 'Testing', 'Mentoring', 'Writing', 'Podcast'],
-    railTitle: 'JAPONESAPP AND REAL THINGS.', railIntro: 'One case with a real recording, decisions and limits. No invented cases.', railHint: 'Swipe to see all four cards →',
-    workMeta: ['Mobile prototype', 'The idea', 'The work', 'The limits'],
-    workTitles: ['JaponesApp', 'Study with local data.', 'Review with criteria.', 'A prototype, not a promise.'],
-    workBodies: ['An app to study kanji and vocabulary, practise and see progress. A real simulator recording, no audio.', 'SQLite keeps cards and progress on the device. Studying needs no account and no server of its own.', 'A native C++ engine uses FSRS-5 to schedule spaced repetition. The interface is built with React Native and TypeScript.', 'The recording shows navigation and progress; it does not validate the whole app. There is no public download and no user metrics.'],
-    openCase: 'Open case', videoAlt: 'Real JaponesApp recording',
-    imageAlts: ['Real JaponesApp screen with the three study modes', 'Real Kanji N5 screen with the kanji grid', 'Real Kanji N5 screen with the learning state'],
-    writingTitle: 'I WRITE ABOUT THE CRAFT. SOFTWARE, TESTING, TEAMS.', writingLede: 'A working notebook, not an announcement blog.', highlighter: 'No shortcuts.', reading: 'Read article', archive: 'View the archive',
-    listeningTitle: 'UNHURRIED CONVERSATIONS.', listeningBody: 'Technology, work and the stories that appear between them. No script and no rush.', listen: 'Listen', durationTip: 'Episode duration', prev: 'Previous episode', next: 'Next episode', allPodcast: 'View the podcast',
-    journeyTitle: 'FROM DATA TO PRODUCT.', journeyBody: 'At LeanMind since 2020. Data, backend, web product and internal management. What connects those projects is the way of working.', journeyCta: 'View the full CV',
-    contactTitle: 'SHALL WE TALK?', contactBody: 'A project, an opportunity to work together or something you want to share. Write to me and I will reply personally.', contactLede: 'Direct email. No forms that get lost.', email: 'Email', formName: 'Name', formEmail: 'Email', formMessage: 'Message', formSubmit: 'Send message', formNote: 'Personal reply.',
+    journeyTitle: 'Experience', journeyBody: 'At LeanMind since 2020. Data, backend, web product and internal management. What connects those projects is the way of working.', journeyCta: 'View the full CV',
+    contactTitle: 'Contact', contactBody: 'A project, an opportunity to work together or something you want to share. Write to me and I will reply personally.', formName: 'Name', formEmail: 'Email', formMessage: 'Message', formSubmit: 'Send message', formNote: 'Personal reply.',
     railLabels: ['Profile', 'Practice', 'About', 'Work', 'Blog', 'Podcast', 'Journey', 'Testimonial', 'Activity', 'Contact'],
-    allProjects: 'View all projects', languages: 'Languages', capabilitiesKicker: 'Capabilities', capabilitiesTitle: 'FIVE AREAS, ONE CRAFT.', capabilitiesBody: 'Not a wall of logos: where I have worked and what I can do with it.',
+    languages: 'Languages', capabilitiesTitle: 'Capabilities',
     railAria: 'Page sections',
-    episodeWord: 'Episode',
     formAria: 'Contact form',
     closePlayer: 'Close player',
   },
   ja: {
     seoTitle: 'Airán Sánchez · ソフトウェア開発者',
-    seoDescription: 'データ、Web、システムをつなぐソフトウェア開発者。プロフィール、JaponesApp、記事、ポッドキャスト、お問い合わせ。',
-    heroType: 'ソフトウェア開発者 // データ・Web・システム',
-    cv: 'CVを見る', work: '仕事を見る', company: 'LeanMind · Next Digital', location: 'カナリア諸島 ↔ スペイン ↔ 日本', since: '2020年から', years: '年の開発経験', scroll: 'スクロールして進む',
-    portraitAlt: 'Airán Sánchez',
-    pinPrefix: 'チームが', pinWords: '理解できる。|運用できる。|進化できる。', pinCaption: 'データ、Web、システム。問題を理解し、要素をつなぎ、チームとともに作ります。保守でき、説明できるシステムであることを大事にしています。', pinIndex: ['理解', '運用', '進化'],
-    aboutKicker: 'プロフィール · 自己紹介',
-    aboutTitle: '自己紹介。',
-    aboutBody: 'データ、Web、システムをつなぐソフトウェア開発者。理解でき、保守できる仕事を大切にしています。',
-    aboutLead: '必要なら分野を越えて動きます。スタックは手段であり、アイデンティティではありません。',
+    seoDescription: 'LeanMindのソフトウェア開発者、Airán Sánchez。LogLens、JaponesApp、ブログ、La Techtulia。',
+    headline: ['テネリフェ島出身。', 'でコードを', '書いています。'],
+    city: '東京',
+    role: 'LeanMindのソフトウェア開発者です。',
+    writing: 'ブログより', archive: 'ブログを見る', podcast: 'ポッドキャスト', listen: '聴く', allPodcast: 'ポッドキャストを見る',
+    aboutKicker: 'プロフィール',
+    aboutTitle: '自己紹介',
+    aboutLead: 'チームが理解し、運用し、改善できるソフトウェアを目指しています。',
     aboutOne: 'ソフトウェア開発者として、必要に応じて<strong>分野を越えて</strong>仕事をしています。データ、Webプロダクト、バックエンド、インフラ、社内ツールに携わってきました。',
     aboutTwo: '2020年からLeanMindで、<strong>データ処理</strong>（Clarity.ai）、機密性の高いプラットフォーム、<strong>請求システムの刷新</strong>（Voxel）、社内施策、現在はNext Digitalのフルスタック開発など、異なる現場を経験しています。',
     aboutThree: '複雑なシステムを、チームが<strong>理解し、保守し、改善できる</strong>ソフトウェアに変えることを大切にしています。コードの外では、書いたり、学んだことを共有したり、より良く作るための対話に参加しています。',
     aboutCta: 'CVをすべて見る',
-    aboutCopy: 'コピー',
+    aboutCopy: 'プロフィールをコピー',
+    aboutInterests: '関心のある分野',
     aboutCopied: 'コピーしました',
     aboutRole: 'ソフトウェア開発者',
+    location: 'カナリア諸島 ↔ スペイン ↔ 日本',
     aboutFocus: ['データ', 'Webプロダクト', 'システム'],
     interests: ['データ', 'Webプロダクト', 'バックエンド', 'インフラ', '社内ツール', 'テスト', 'メンタリング', '執筆', 'ポッドキャスト'],
-    railTitle: 'JAPONESAPPと、実際の仕事。', railIntro: '実際の録画、判断、限界のある1つのケース。作られた事例はありません。', railHint: '4枚のカードを見るにはスクロール →',
-    workMeta: ['モバイルプロトタイプ', 'アイデア', '仕事', '限界'],
-    workTitles: ['JaponesApp', 'ローカルデータで学ぶ。', '基準をもって復習する。', '約束ではなく、プロトタイプ。'],
-    workBodies: ['漢字と語彙を学び、練習し、学習の進み具合を見るアプリ。シミュレータでの実際の録画、音声なし。', 'SQLiteがカードと進捗を端末に保存します。アカウントも独自サーバーも不要です。', 'C++のネイティブエンジンがFSRS-5で間隔反復を計画します。UIはReact NativeとTypeScriptで構築しています。', '録画はナビゲーションと進捗を示すもので、アプリ全体を保証するものではありません。公開ダウンロードもユーザー指標もありません。'],
-    openCase: 'ケースを開く', videoAlt: 'JaponesAppの実際の録画',
-    imageAlts: ['3つの学習モードがあるJaponesAppの実際の画面', '漢字グリッドがある漢字N5の実際の画面', '学習状態がある漢字N5の実際の画面'],
-    writingTitle: '仕事について書く。ソフトウェア、テスト、チーム。', writingLede: '告知のブログではなく、仕事のノート。', highlighter: '近道はない。', reading: '記事を読む', archive: 'アーカイブを見る',
-    listeningTitle: '急がない会話。', listeningBody: 'テクノロジー、仕事、その間にある物語。台本も焦りもありません。', listen: '聴く', durationTip: 'エピソードの長さ', prev: '前のエピソード', next: '次のエピソード', allPodcast: 'ポッドキャストを見る',
-    journeyTitle: 'データからプロダクトへ。', journeyBody: '2020年からLeanMindで。データ、バックエンド、Webプロダクト、社内管理。それらをつなぐのは仕事の進め方です。', journeyCta: 'CVをすべて見る',
-    contactTitle: '話しませんか？', contactBody: 'プロジェクト、一緒に働く機会、共有したいこと。書いてくれれば、直接返信します。', contactLede: '直接メールで。送信して消えるフォームはありません。', email: 'メール', formName: '名前', formEmail: 'メール', formMessage: 'メッセージ', formSubmit: 'メッセージを送る', formNote: '直接返信します。',
+    journeyTitle: '経歴', journeyBody: '2020年からLeanMindで。データ、バックエンド、Webプロダクト、社内管理。それらをつなぐのは仕事の進め方です。', journeyCta: 'CVをすべて見る',
+    contactTitle: 'お問い合わせ', contactBody: 'プロジェクト、一緒に働く機会、共有したいこと。書いてくれれば、直接返信します。', formName: '名前', formEmail: 'メール', formMessage: 'メッセージ', formSubmit: 'メッセージを送る', formNote: '直接返信します。',
     railLabels: ['プロフィール', '仕事の姿勢', '自己紹介', '仕事', 'ブログ', 'ポッドキャスト', '経歴', '推薦', '活動', 'お問い合わせ'],
-    allProjects: 'すべてのプロジェクトを見る', languages: '言語', capabilitiesKicker: '能力', capabilitiesTitle: '5つの領域、ひとつの仕事。', capabilitiesBody: 'ロゴの壁ではなく、これまで働いてきた場所と、そこでできることです。',
+    languages: '言語', capabilitiesTitle: 'できること',
     railAria: 'ページのセクション',
-    episodeWord: 'エピソード',
     formAria: 'お問い合わせフォーム',
     closePlayer: 'プレーヤーを閉じる',
   },
@@ -197,14 +173,10 @@ const allPosts = await getCollection('blog');
 const posts = allPosts
   .filter((post) => !post.data.draft && post.id.startsWith(`${lang}/`))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const latestPost = posts[0];
-const latestDate = latestPost ? new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' }).format(latestPost.data.date) : '';
-const latestHref = latestPost ? articlePath(lang, latestPost.slug) : `/${lang}/blog/`;
-const latestMinutes = latestPost ? readingMinutes(latestPost.body ?? '') : 0;
+const [episode] = [...await loadPodcastEpisodes(lang)]
+  .sort((a, b) => b.date.localeCompare(a.date));
+const sections = ['perfil', 'practica', 'sobre-mi', 'work', 'escritura', 'escucha', 'trayectoria', 'testimonio', 'actividad', 'contact'];
 
-const episodes = (await loadPodcastEpisodes(lang))
-  .sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf())
-  .slice(0, 8);
 const formatEpisodeDate = (value: string) =>
   new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00`));
 
@@ -219,15 +191,13 @@ const profileCode = `const profile = {
   focus: [${copy.aboutFocus.map((item) => `'${item}'`).join(', ')}],
   languages: ['es', 'en B2', 'ja N4/N3'],
 };`;
-const years = Math.max(1, new Date().getFullYear() - 2020);
-const portrait = profileImage;
 const absolute = (path: string) => new URL(path, Astro.site).toString();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Airán Sánchez',
   url: absolute(`/${lang}/`),
-  jobTitle: copy.heroType.split(' // ')[0],
+  jobTitle: copy.aboutRole,
   worksFor: { '@type': 'Organization', name: 'LeanMind' },
   knowsAbout: ['TypeScript', 'React', 'Astro', 'C#', '.NET', 'PostgreSQL', 'Python', 'TDD'],
   sameAs: [
@@ -238,71 +208,78 @@ const jsonLd = {
 ---
 
 <KineticLayout title={copy.seoTitle} description={copy.seoDescription} lang={lang} image="/kinetic/profile.jpg" jsonLd={jsonLd}>
-  <nav class="section-rail" aria-label={copy.railAria}>
-    <a href="#perfil">{copy.railLabels[0]}</a>
-    <a href="#practica">{copy.railLabels[1]}</a>
-    <a href="#sobre-mi">{copy.railLabels[2]}</a>
-    <a href="#work">{copy.railLabels[3]}</a>
-    <a href="#escritura">{copy.railLabels[4]}</a>
-    <a href="#escucha">{copy.railLabels[5]}</a>
-    <a href="#trayectoria">{copy.railLabels[6]}</a>
-    <a href="#testimonio">{copy.railLabels[7]}</a>
-    <a href="#actividad">{copy.railLabels[8]}</a>
-    <a href="#contact">{copy.railLabels[9]}</a>
-  </nav>
-
-  <main id="main-content">
-    <section class="hero" id="perfil" aria-labelledby="hero-title">
-      <div class="hero__copy">
-        <h1 id="hero-title" class="hero__display">
-          <span><span>Airán</span></span>
-          <span><span>Sánchez<span class="hero__period">.</span></span></span>
+  <main id="main-content" class="dos-home">
+    <section class="dos-wrap dos-hero" id="perfil" aria-labelledby="hero-title">
+      <div class="dos-hero__copy">
+        <h1 id="hero-title">
+          {lang === 'ja' ? (
+            <>{copy.headline[0]}<br /><span class="dos-hero__city">{copy.city}</span>{copy.headline[1]}<br />{copy.headline[2]}</>
+          ) : (
+            <>{copy.headline[0]}<br /> {copy.headline[1]}<br /> <span class="dos-hero__city">{copy.city}</span></>
+          )}
         </h1>
-        <div class="hero__type" data-typewriter={copy.heroType}>{copy.heroType}</div>
-        <div class="hero__actions">
-          <a class="btn" href={`/${lang}/cv/`}>{copy.cv}</a>
-          <a class="btn btn--ghost" href="#work">{copy.work}</a>
-        </div>
-        <p class="hero__meta meta"><span>{copy.company}</span><span>{copy.location}</span><span>{copy.since}</span></p>
-        <div class="hero__count"><span data-count={years}>0</span><small>{copy.years}</small></div>
+        <p>{copy.role}</p>
       </div>
 
-      <figure class="hero__portrait">
-        <div class="hero__portrait-inner">
-          <Image src={portrait} alt={copy.portraitAlt} widths={[320, 640]} sizes="(min-width: 1025px) 28rem, 22rem" width={640} height={640} loading="eager" fetchpriority="high" />
-        </div>
-        <figcaption>Airán Sánchez · 2026</figcaption>
-      </figure>
-
-      <div class="hero__burst" aria-hidden="true">
-        {Array.from({ length: 12 }, (_, index) => <span style={`--a:${index * 30}deg`}></span>)}
-      </div>
-      <p class="hero__scroll">{copy.scroll}</p>
-    </section>
-
-    <section class="pin-scene" id="practica" aria-labelledby="practice-title">
-      <div class="pin">
-        <p id="practice-title" class="pin__statement">
-          <span data-pin-prefix>{copy.pinPrefix}</span><span class="pin__word" data-words={copy.pinWords}>{copy.pinWords.split('|')[0]}</span><span data-pin-suffix></span>
-        </p>
-        <p class="pin__caption">{copy.pinCaption}</p>
-        <div class="pin__index">
-          {copy.pinIndex.map((label, index) => <span class:list={{ 'is-active': index === 0 }}>{label}</span>)}
+      <div class="dos-landscape" aria-hidden="true">
+        <img class="dos-day" src="/dos-orillas/paisaje-dia.svg" alt="" width="800" height="401" fetchpriority="high" />
+        <img class="dos-night" src="/dos-orillas/paisaje-noche.svg" alt="" width="800" height="401" fetchpriority="high" />
+        <div class="dos-train">
+          <img class="dos-day" src="/dos-orillas/tren-dia.svg" alt="" width="800" height="401" />
+          <img class="dos-night" src="/dos-orillas/tren-noche.svg" alt="" width="800" height="401" />
         </div>
       </div>
     </section>
+
+    <SelectedWorkSection lang={lang} />
+
+    <div class="dos-wrap dos-reading">
+      <section id="escritura" aria-labelledby="writing-title">
+        <div class="dos-reading-head">
+          <h2 id="writing-title">{copy.writing}</h2>
+          <a class="dos-more-link" href={`/${lang}/blog/`}>{copy.archive}</a>
+        </div>
+        <ol class="dos-posts">
+          {posts.slice(0, 3).map((post, index) => (
+            <li class:list={{ 'dos-posts__lead': index === 0 }}>
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                {new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' }).format(post.data.date)}
+              </time>
+              <h3><a href={articlePath(lang, post.slug)}>{post.data.title}</a></h3>
+              {index === 0 && <p>{post.data.description}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="dos-home-podcast" id="escucha" aria-labelledby="listening-title">
+        <p class="dos-home-podcast__label">{copy.podcast}</p>
+        <div class="dos-home-podcast__identity">
+          <img src="/images/la-techtulia-cover.webp" alt="" width="640" height="640" loading="lazy" />
+          <h2 id="listening-title">La Techtulia</h2>
+        </div>
+        {episode && (
+          <div class="dos-home-podcast__episode">
+            <p>{episode.title}{episode.duration && ` · ${episode.duration}`}</p>
+            <p>{episode.description}</p>
+          </div>
+        )}
+        <div class="dos-home-podcast__actions">
+          {episode && <a href={episode.url} data-episode data-episode-title={episode.title} data-episode-meta={`La Techtulia · ${formatEpisodeDate(episode.date)} · ${episode.duration}`} data-episode-description={episode.description} data-episode-url={episode.url}>{copy.listen}</a>}
+          <a href={`/${lang}/podcast/`}>{copy.allPodcast}</a>
+        </div>
+      </section>
+    </div>
+
+    <nav class="dos-wrap dos-section-index" aria-label={copy.railAria}>
+      {sections.map((id, index) => <a href={`#${id}`}>{index === 3 ? applications.applications : copy.railLabels[index]}</a>)}
+    </nav>
 
     <section class="scene about-scene" id="sobre-mi" aria-labelledby="about-title">
-      <div class="scene__head">
-        <div>
-          <p class="kicker"><span>{copy.aboutKicker}</span></p>
-          <h2 id="about-title" class="scene__title">{copy.aboutTitle}</h2>
-        </div>
-        <p class="scene__body">{copy.aboutBody}</p>
-      </div>
+      <h2 id="about-title" class="scene__title">{copy.aboutTitle}</h2>
 
       <div class="about-grid">
-        <div class="about-story">
+        <div class="about-story" id="practica">
           <p class="about-story__lead">{copy.aboutLead}</p>
           <p set:html={copy.aboutOne}></p>
           <p set:html={copy.aboutTwo}></p>
@@ -310,130 +287,22 @@ const jsonLd = {
           <a class="link" href={`/${lang}/cv/`}>{copy.aboutCta}</a>
         </div>
 
-        <aside class="profile-card" aria-label={copy.aboutKicker}>
-          <div class="profile-card__bar">
-            <span>profile.ts</span>
-            <button type="button" data-profile-copy={profileCode} data-profile-label={copy.aboutCopy} data-profile-copied={copy.aboutCopied}>
-              {copy.aboutCopy}
-            </button>
-          </div>
-          <pre><code>{profileCode}</code></pre>
-          <div class="profile-card__langs">
-            <p>{copy.languages}</p>
-            <ul>
-              {languages.map((language) => (
-                <li><span>{language.name}</span><span>{language.level}</span></li>
-              ))}
-            </ul>
-          </div>
+        <aside class="dos-profile-notes" aria-label={copy.aboutKicker}>
+          <h3>{copy.languages}</h3>
+          <ul class="dos-profile-languages">
+            {languages.map((language) => (
+              <li><strong>{language.name}</strong><span>{language.level}</span></li>
+            ))}
+          </ul>
+          <h3>{copy.aboutInterests}</h3>
+          <ul class="dos-profile-interests">
+            {copy.interests.map((interest) => <li>{interest}</li>)}
+          </ul>
+          <button type="button" data-profile-copy={profileCode} data-profile-label={copy.aboutCopy} data-profile-copied={copy.aboutCopied}>
+            {copy.aboutCopy}
+          </button>
         </aside>
       </div>
-
-      <ul class="about-index" aria-label={copy.aboutKicker}>
-        {copy.interests.map((interest, index) => (
-          <li><span>{String(index + 1).padStart(2, '0')}</span>{interest}</li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="rail-scene" id="work" aria-labelledby="work-title">
-      <div class="rail-head">
-        <div><h2 id="work-title" class="scene__title">{copy.railTitle}</h2></div>
-        <div>
-          <p class="scene__body">{copy.railIntro}</p>
-          <a class="link rail-projects" href={`/${lang}/projects/`}>{copy.allProjects} ↗</a>
-          <span class="rail-hint">{copy.railHint}</span>
-        </div>
-      </div>
-      <div class="rail">
-        <div class="rail__track">
-          <article class="rail-card rail-card--video">
-            <div class="rail-card__media">
-              <video autoplay muted loop playsinline preload="metadata" poster="/kinetic/project-showcase-poster.png" width="604" height="1314" aria-label={copy.videoAlt} data-autoplay>
-                <source src="/kinetic/project-showcase.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="rail-card__body">
-              <p class="rail-card__meta">{copy.workMeta[0]}</p>
-              <h3>{copy.workTitles[0]}</h3>
-              <p>{copy.workBodies[0]}</p>
-              <a class="link" href={`/${lang}/projects/japonesapp/`}>{copy.openCase}</a>
-            </div>
-          </article>
-
-          <article class="rail-card">
-            <div class="rail-card__media"><img src="/kinetic/rail-modes.png" alt={copy.imageAlts[0]} width="604" height="360" loading="lazy" /></div>
-            <div class="rail-card__body"><p class="rail-card__meta">{copy.workMeta[1]}</p><h3>{copy.workTitles[1]}</h3><p>{copy.workBodies[1]}</p></div>
-          </article>
-
-          <article class="rail-card">
-            <div class="rail-card__media"><img src="/kinetic/rail-kanji.png" alt={copy.imageAlts[1]} width="604" height="336" loading="lazy" /></div>
-            <div class="rail-card__body"><p class="rail-card__meta">{copy.workMeta[2]}</p><h3>{copy.workTitles[2]}</h3><p>{copy.workBodies[2]}</p></div>
-          </article>
-
-          <article class="rail-card">
-            <div class="rail-card__media"><img src="/kinetic/rail-status.png" alt={copy.imageAlts[2]} width="604" height="336" loading="lazy" /></div>
-            <div class="rail-card__body"><p class="rail-card__meta">{copy.workMeta[3]}</p><h3>{copy.workTitles[3]}</h3><p>{copy.workBodies[3]}</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene scroll-scene" id="escritura" aria-labelledby="writing-title">
-      <h2 id="writing-title" class="scroll-text">{copy.writingTitle}</h2>
-      <p class="lede">{copy.writingLede} <span class="highlighter">{copy.highlighter}</span></p>
-
-      {latestPost && (
-        <div class="article-preview fade">
-          <figure class="article-preview__media">
-            {latestPost.data.featuredImage ? (
-              <img src={latestPost.data.featuredImage} alt="" width="1068" height="552" loading="lazy" decoding="async" />
-            ) : (
-              <div class="article-preview__media-fallback" aria-hidden="true"></div>
-            )}
-          </figure>
-          <div class="article-preview__copy">
-            <p class="meta"><span>{latestDate}</span><span>{latestMinutes} min</span><span>{latestPost.data.tags.slice(0, 3).join(' · ')}</span></p>
-            <h3>{latestPost.data.title}</h3>
-            <p>{latestPost.data.description}</p>
-            <div class="hero__actions">
-              <a class="btn" href={latestHref}>{copy.reading}</a>
-              <a class="link" href={`/${lang}/blog/`}>{copy.archive}</a>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-
-    <section class="scene" id="escucha" aria-labelledby="listening-title">
-      <div class="scene__head">
-        <div><h2 id="listening-title" class="scene__title">{copy.listeningTitle}</h2></div>
-        <p class="scene__body">{copy.listeningBody}</p>
-      </div>
-
-      <div class="carousel" data-carousel data-episode-word={copy.episodeWord}>
-        <div class="carousel__viewport">
-          <div class="carousel__track">
-            {episodes.map((episode, index) => (
-              <article class="episode" data-episode-index={index}>
-                <img src="/images/la-techtulia-cover.webp" alt="La Techtulia" width="640" height="640" loading={index === 0 ? 'eager' : 'lazy'} />
-                <div class="episode__body">
-                  <p class="episode__meta">{formatEpisodeDate(episode.date)} · <span class="tooltip" data-tooltip={copy.durationTip}>{episode.duration}</span></p>
-                  <h3 class="episode__title">{episode.title}</h3>
-                  <p class="episode__desc">{episode.description}</p>
-                  <button class="btn" type="button" data-episode data-episode-index={index} data-episode-title={episode.title} data-episode-meta={`La Techtulia · ${formatEpisodeDate(episode.date)} · ${episode.duration}`} data-episode-description={episode.description} data-episode-url={episode.url}>{copy.listen}</button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-        <div class="carousel__controls">
-          <button class="carousel__btn" type="button" data-carousel-prev aria-label={copy.prev}>←</button>
-          <button class="carousel__btn" type="button" data-carousel-next aria-label={copy.next}>→</button>
-          <div class="carousel__dots" data-carousel-dots></div>
-        </div>
-      </div>
-      <div class="hero__actions"><a class="link" href={`/${lang}/podcast/`}>{copy.allPodcast}</a></div>
     </section>
 
     <section class="scene journey-scene" id="trayectoria" aria-labelledby="timeline-title">
@@ -442,58 +311,60 @@ const jsonLd = {
         <p class="scene__body">{copy.journeyBody}</p>
       </div>
 
-      <ol class="career">
-        {experiences.map((experience, index) => (
-          <li style={`--i:${index}`}>
-            <div class="career__when">
-              <time datetime={experience.startDate}>{experience.range}</time>
-              <span>{experience.duration}</span>
-            </div>
-            <div class="career__body">
-              <p class="career__company">{experience.company}</p>
-              <h3>{experience.role}</h3>
-              {experience.description && <p class="career__context">{experience.description}</p>}
-              <p class="career__tech">{experience.tech}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div class="capabilities">
-        <div class="capabilities__head">
-          <p class="kicker"><span>{copy.capabilitiesKicker}</span></p>
-          <h3>{copy.capabilitiesTitle}</h3>
-          <p>{copy.capabilitiesBody}</p>
+      <div class="dos-journey__grid">
+        <div>
+          <ol class="career">
+            {experiences.map((experience, index) => (
+              <li>
+                <details open={index === 0}>
+                  <summary>
+                    <span class="career__when">
+                      <time datetime={experience.startDate}>{experience.range}</time>
+                    </span>
+                    <span class="career__role">
+                      <strong>{experience.role}</strong>
+                      <span>{experience.company}</span>
+                    </span>
+                  </summary>
+                  <div class="career__body">
+                    {experience.description && <p class="career__context">{experience.description}</p>}
+                    <p class="career__tech">{experience.tech} · {experience.duration}</p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+          <a class="dos-more-link journey-cta" href={`/${lang}/cv/`}>{copy.journeyCta}</a>
         </div>
-        <ol class="capability-list">
-          {capabilities.map((group, index) => (
-            <li>
-              <span class="capability-list__index">{String(index + 1).padStart(2, '0')}</span>
-              <div>
+        <div class="capabilities">
+          <div class="capabilities__head">
+            <h3>{copy.capabilitiesTitle}</h3>
+          </div>
+          <ul class="capability-list">
+            {capabilities.map((group) => (
+              <li>
                 <h4>{group.name}</h4>
                 <p>{group.keywords.join(' · ')}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <a class="btn btn--ghost journey-cta" href={`/${lang}/cv/`}>{copy.journeyCta}</a>
     </section>
 
     <KineticTestimonial lang={lang} />
     <KineticActivity lang={lang} snapshot={activity.snapshot} status={activity.status} />
 
     <section class="scene contact-scene" id="contact" aria-labelledby="contact-title">
-      <div class="scene__head">
-        <div><h2 id="contact-title" class="scene__title">{copy.contactTitle}</h2></div>
-        <p class="scene__body">{copy.contactBody}</p>
-      </div>
-
-      <div class="contact-grid fade">
-        <div>
-          <p class="lede">{copy.contactLede}</p>
-          <p class="meta"><span>{copy.email}</span><a href="mailto:airanschez0@gmail.com">airanschez0@gmail.com</a></p>
-          <p class="meta"><span>GitHub</span><a href="https://github.com/AiranSchez" target="_blank" rel="noreferrer">AiranSchez ↗</a></p>
-          <p class="meta"><span>LinkedIn</span><a href="https://www.linkedin.com/in/air%C3%A1n-s%C3%A1nchez-brito-415910145/" target="_blank" rel="noreferrer">Airán Sánchez ↗</a></p>
+      <div class="contact-grid">
+        <div class="dos-contact__copy">
+          <h2 id="contact-title" class="scene__title">{copy.contactTitle}</h2>
+          <p>{copy.contactBody}</p>
+          <a class="dos-contact__mail" href="mailto:airanschez0@gmail.com">airanschez0@gmail.com</a>
+          <div class="dos-contact__social">
+            <a href="https://github.com/AiranSchez" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/air%C3%A1n-s%C3%A1nchez-brito-415910145/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
         </div>
 
         <form

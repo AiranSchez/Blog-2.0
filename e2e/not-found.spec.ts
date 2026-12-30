@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/404', lang: 'en', heading: 'NOTHING HERE.', nav: 'Work', home: '/en/' },
-  { path: '/en/404/', lang: 'en', heading: 'NOTHING HERE.', nav: 'Work', home: '/en/' },
-  { path: '/es/404/', lang: 'es', heading: 'NO HAY NADA AQUÍ.', nav: 'Trabajo', home: '/es/' },
-  { path: '/ja/404/', lang: 'ja', heading: 'ここには何もありません。', nav: '仕事', home: '/ja/' },
+  { path: '/404', lang: 'en', heading: 'NOTHING HERE.', nav: 'Applications', home: '/en/' },
+  { path: '/en/404/', lang: 'en', heading: 'NOTHING HERE.', nav: 'Applications', home: '/en/' },
+  { path: '/es/404/', lang: 'es', heading: 'NO HAY NADA AQUÍ.', nav: 'Aplicaciones', home: '/es/' },
+  { path: '/ja/404/', lang: 'ja', heading: 'ここには何もありません。', nav: 'アプリ', home: '/ja/' },
 ] as const;
 
 for (const { path, lang, heading, nav, home } of pages) {
@@ -15,7 +15,7 @@ for (const { path, lang, heading, nav, home } of pages) {
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('.header')).toBeVisible();
     await expect(page.locator('.footer')).toBeVisible();
-    await expect(page.locator('.nav a').first()).toHaveText(nav);
+    await expect(page.locator('.nav').getByRole('link', { name: nav, exact: true })).toHaveAttribute('href', `/${lang}/projects/`);
     await expect(page.locator('main a[href="' + home + '"]')).toBeVisible();
     await expect(page.locator('main a[href="/' + lang + '/blog/"]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);

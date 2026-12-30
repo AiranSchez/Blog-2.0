@@ -1,0 +1,119 @@
+---
+import KineticLayout from '../../../layouts/KineticLayout.astro';
+import { portfolioLocales, projectIndexCopy, publishedProjects } from '../../../data/portfolio-content';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return portfolioLocales.flatMap((locale) => publishedProjects(locale).map((project) => ({
+    params: { locale, project: project.slug },
+    props: { project, locale },
+  })));
+}
+
+const { project, locale: lang } = Astro.props;
+const { title, text, technologies, proof } = project;
+const copy = projectIndexCopy[lang];
+const copyTools = {
+  es: { limits: 'Límites', gallery: 'Pantallas reales', enlarge: 'Ampliar imagen', close: 'Cerrar imagen', share: 'Compartir', copy: 'Copiar enlace', copied: 'Enlace copiado', mail: 'Por correo', openVideo: 'Abrir el vídeo' },
+  en: { limits: 'Limitations', gallery: 'Actual screens', enlarge: 'Enlarge image', close: 'Close image', share: 'Share', copy: 'Copy link', copied: 'Link copied', mail: 'By email', openVideo: 'Open the video' },
+  ja: { limits: '制限', gallery: '実際の画面', enlarge: '画像を拡大', close: '画像を閉じる', share: '共有', copy: 'リンクをコピー', copied: 'コピーしました', mail: 'メールで共有', openVideo: '動画を開く' },
+}[lang];
+const shareUrl = new URL(project.href, Astro.site).toString();
+const shareText = `${title} · Airán Sánchez`;
+const socialImage = proof.kind === 'video' ? proof.poster : proof.image.src;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: title,
+  description: text.summary,
+  inLanguage: lang,
+  author: { '@type': 'Person', name: 'Airán Sánchez', url: new URL(`/${lang}/`, Astro.site).toString() },
+  url: shareUrl,
+  image: new URL(socialImage, Astro.site).toString(),
+};
+---
+
+<KineticLayout title={shareText} description={text.summary} image={socialImage} lang={lang} jsonLd={jsonLd}>
+  <main id="main-content" class="dos-wrap dos-case">
+    <a class="dos-back" href={`/${lang}/projects/`}>← {copy.back}</a>
+
+    <div class="dos-case__layout">
+      <div class="dos-case__intro">
+        <h1>{title}</h1>
+        <p class="dos-status">{text.status}</p>
+        <p class="dos-lede">{text.summary}</p>
+        <div class="dos-actions">
+          <a class="btn" href={proof.kind === 'video' ? '#recording' : project.primaryHref}>{text.primary}</a>
+          {project.sourceHref && text.source && <a href={project.sourceHref}>{text.source}</a>}
+        </div>
+
+      </div>
+
+      <figure class="dos-proof" id={proof.kind === 'video' ? 'recording' : undefined}>
+        {proof.kind === 'video' ? (
+          <video controls playsinline preload="metadata" poster={proof.poster} width={proof.width} height={proof.height} aria-label={text.proofLabel}>
+            <source src={proof.src} type="video/mp4" />
+            <a href={proof.src}>{copyTools.openVideo}</a>
+          </video>
+        ) : (
+          <a href={proof.image.src} data-lightbox-src={proof.image.src} data-lightbox-alt={text.proofLabel} aria-label={`${copyTools.enlarge}: ${text.proofLabel}`}>
+            <img {...proof.image} alt={text.proofLabel} fetchpriority="high" />
+          </a>
+        )}
+        <figcaption>{text.proofCaption}</figcaption>
+      </figure>
+
+      <div class="dos-case__story">
+        <h2>{text.whyTitle}</h2>
+        <p>{text.why}</p>
+        {text.decisions.map(({ title: heading, text: body }) => (
+          <>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </>
+        ))}
+        <p class="dos-stack">{technologies.join(' · ')}</p>
+        <h2>{copyTools.limits}</h2>
+        <p>{text.limits}</p>
+      </div>
+    </div>
+
+    {proof.kind === 'video' && (
+      <section class="dos-case__extra" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">{copyTools.gallery}</h2>
+        <ul class="case-gallery">
+          {proof.gallery.map((image, index) => {
+            const alt = text.galleryLabels?.[index] ?? '';
+            return (
+              <li>
+                <a href={image.src} data-lightbox-src={image.src} data-lightbox-alt={alt} aria-label={`${copyTools.enlarge}: ${alt}`}>
+                  <img {...image} alt={alt} loading="lazy" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <section class="dos-case__extra" aria-labelledby="share-title">
+      <h2 id="share-title">{copyTools.share}</h2>
+      <div class="dos-actions">
+        <button class="btn btn--ghost" type="button" data-share-copy data-share-url={shareUrl}>{copyTools.copy}</button>
+        <a href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}>X</a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}>LinkedIn</a>
+        <a href={`mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(shareUrl)}`}>{copyTools.mail}</a>
+        <span class="share-status" data-share-status data-share-copied={copyTools.copied} role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" data-lightbox aria-label={copyTools.enlarge}>
+    <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label={copyTools.close}>✕</button>
+    <img data-lightbox-image alt="" />
+  </dialog>
+
+  <script>
+    import '../../../scripts/kinetic-home';
+  </script>
+</KineticLayout>

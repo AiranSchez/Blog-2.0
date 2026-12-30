@@ -1,0 +1,310 @@
+/* Hallmark · macrostructure: Dos orillas / editorial, catalogue, workbench · tone: editorial · anchor hue: cobalt
+ * Approved reference · energy 3 / rhythm 3 / motion 2 · real art and product evidence.
+ */
+:root {
+  --dos-width: min(90%, 107.5rem);
+  --dos-gap: clamp(1.5rem, 2.6vw, 3rem);
+  --dos-text: clamp(1.0625rem, 1.52vw, 1.5rem);
+  --dos-action: clamp(1rem, 1.42vw, 1.375rem);
+  --dos-title: clamp(2.25rem, 3.85vw, 4.5rem);
+  --dos-fade: 450ms;
+  --dos-night: 0;
+}
+
+html.dark { --dos-night: 1; }
+@media (prefers-color-scheme: dark) {
+  html:not(.js) { --dos-night: 1; }
+}
+
+html { scroll-padding-top: 1.25rem; }
+
+.dos-wrap,
+.header__inner {
+  width: var(--dos-width);
+  margin-inline: auto;
+}
+
+/* Masthead and compact colophon are shared by every KineticLayout page. */
+.header {
+  position: relative;
+  top: 0;
+  border: 0;
+}
+
+.header__inner {
+  justify-content: space-between;
+  min-height: 0;
+  padding-block: clamp(.75rem, 1.63vw, 1.75rem);
+  gap: clamp(.75rem, 2.6vw, 2.5rem);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.5rem, 1vw, 1rem);
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 2.35vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+
+.wordmark img {
+  width: clamp(2.25rem, 3.9vw, 4.25rem);
+  height: auto;
+  border-radius: 50%;
+}
+
+.nav { gap: clamp(1rem, 3vw, 3.25rem); }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font: 500 clamp(1rem, 1.31vw, 1.4rem)/1.25 var(--body);
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+
+.header__tools {
+  align-items: center;
+  gap: clamp(.375rem, 1vw, 1.25rem);
+  margin: 0;
+  padding-inline-start: clamp(.5rem, 1.6vw, 1.75rem);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.header__tools .icon-btn { border: 0; }
+.header__tools .palette-trigger svg { width: 1.25rem; height: 1.25rem; }
+.header__tools .theme-menu svg { width: 2rem; height: 2rem; }
+
+.lang-switch--header { position: relative; }
+.lang-switch--header summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding-inline: .375rem;
+  font: 600 clamp(.875rem, 1.3vw, 1.25rem)/1 var(--body);
+  list-style: none;
+  cursor: pointer;
+}
+.lang-switch--header summary::-webkit-details-marker { display: none; }
+.lang-switch--header summary:hover { color: var(--signal); }
+.dos-language-panel {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 0;
+  min-width: 8rem;
+  padding: .25rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+.dos-language-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .75rem;
+}
+.dos-language-panel a:hover,
+.dos-language-panel a[aria-current] { color: var(--signal); text-decoration: underline; }
+
+.progress { height: 2px; background: transparent; }
+.footer { width: var(--dos-width); margin-inline: auto; }
+.footer__inner { width: 100%; padding: 1.5rem 0 2rem; }
+.footer__row { align-items: center; margin: 0; padding: 0; border: 0; }
+.footer__links, .footer__legal {
+  font-family: var(--body);
+  font-size: .95rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.footer a { white-space: nowrap; }
+.footer a:hover { color: var(--signal); text-decoration: underline; }
+
+/* These pages used to reserve room for a fixed header. */
+.article-shell { padding-top: 0; }
+.lang-note { margin-top: 1.5rem; }
+.error-page { padding-top: clamp(3rem, 7vw, 6rem); }
+
+.dos-hero h1, .dos-apps h2, .dos-apps h3, .dos-reading h2,
+.dos-catalogue h1, .dos-catalogue h2, .dos-case h1, .dos-case__extra h2 {
+  min-width: 0;
+  margin: 0;
+  font: 400 var(--dos-title)/1.05 var(--display);
+  letter-spacing: -.047em;
+  overflow-wrap: anywhere;
+}
+
+.dos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .457fr) minmax(0, .543fr);
+  align-items: end;
+  padding-top: clamp(2rem, 2.75vw, 3.5rem);
+  border-bottom: 1.5px solid var(--ink);
+}
+.dos-hero__copy { padding-bottom: clamp(1rem, 1.35vw, 1.75rem); }
+.dos-hero h1 { font-size: clamp(2.9rem, 5.7vw, 6.5rem); line-height: 1.105; }
+.dos-hero__city { color: var(--signal); }
+.dos-hero p {
+  margin: clamp(1.125rem, 1.15vw, 2rem) 0 0;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1.62vw, 1.8rem);
+  letter-spacing: -.02em;
+}
+:lang(ja) .dos-hero h1 { font-size: clamp(2.5rem, 4.15vw, 4.75rem); line-height: 1.25; letter-spacing: 0; line-break: strict; overflow-wrap: normal; }
+
+.dos-landscape { position: relative; aspect-ratio: 800 / 401; overflow: clip; }
+.dos-landscape img, .dos-train { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dos-day { opacity: calc(1 - var(--dos-night)); }
+.dos-night { opacity: var(--dos-night); }
+
+@keyframes dos-arrive {
+  from { transform: translateX(47%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .dos-landscape img { transition: opacity var(--dos-fade) ease-in-out; }
+  .js .dos-train { animation: dos-arrive 3.3s cubic-bezier(.29, .46, .43, 1) .16s both; }
+}
+
+.dos-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding-block: clamp(1.5rem, 2.15vw, 2.75rem);
+}
+.dos-section-head a, .dos-actions a:not(.btn), .dos-back, .dos-more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: clamp(.5rem, 2vw, 2rem);
+  color: var(--signal);
+  font-size: var(--dos-action);
+  font-weight: 600;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+  text-underline-offset: .25em;
+}
+
+.dos-home a:hover, .dos-catalogue a:hover, .dos-case a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.dos-section-head svg { width: clamp(1.5rem, 3vw, 3rem); height: auto; }
+.dos-apps__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dos-gap); }
+.dos-cover { width: 100%; height: auto; aspect-ratio: 670 / 263; object-fit: fill; }
+.dos-apps__name { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .375rem 1rem; margin-top: clamp(1rem, 1.55vw, 1.75rem); }
+.dos-status { margin: 0; color: var(--muted); font-size: clamp(.95rem, 1.25vw, 1.25rem); }
+.dos-apps__summary { margin: .75rem 0 0; color: var(--muted); font-size: var(--dos-text); letter-spacing: -.025em; }
+.dos-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(1.25rem, 2.9vw, 3rem); margin-top: clamp(1rem, 1.8vw, 2rem); }
+.dos-apps .dos-actions a + a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
+
+.dos-catalogue, .dos-case { padding-block: clamp(1.5rem, 3.45vw, 4rem); }
+.dos-catalogue h1, .dos-case h1 { font-size: clamp(2.75rem, 6.2vw, 6.5rem); }
+.dos-lede { font-size: clamp(1.25rem, 2vw, 2rem); line-height: 1.3; }
+.dos-catalogue > .dos-lede { margin: .75rem 0 clamp(1.5rem, 3vw, 3rem); color: var(--muted); }
+.dos-catalogue__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(9rem, 11%);
+  gap: var(--dos-gap);
+  align-items: center;
+  padding-block: clamp(1.25rem, 2.6vw, 2.75rem);
+  border-top: 1px solid var(--ink);
+}
+.dos-catalogue__row img { width: 100%; height: auto; }
+.dos-catalogue__row h2 { margin-top: .3rem; }
+.dos-catalogue__row p:not(.dos-status) { margin: .55rem 0; font-size: var(--dos-text); color: var(--muted); }
+.dos-catalogue__row .dos-actions { display: grid; gap: 0; margin: 0; }
+
+.dos-back { margin-bottom: clamp(1rem, 2vw, 2rem); }
+.dos-case__layout {
+  display: grid;
+  grid-template: "intro proof" auto "story proof" 1fr / minmax(0, 1fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: 1.75rem clamp(1.5rem, 5vw, 5rem);
+}
+.dos-case__intro { grid-area: intro; }
+.dos-case .btn { font: 600 var(--dos-action)/1.2 var(--body); letter-spacing: normal; text-transform: none; }
+.dos-case__story { grid-area: story; font-size: clamp(1.0625rem, 1.35vw, 1.35rem); }
+.dos-case__intro > .dos-status { margin-top: .5rem; }
+.dos-case__story > p { margin: .5rem 0 0; color: var(--muted); }
+.dos-case__intro > .dos-lede { margin-top: 1.25rem; color: var(--ink); }
+.dos-case__story h2 { font: 600 1.2em/1.2 var(--body); margin: 1.5em 0 0; }
+.dos-case__story h2:first-child { margin-top: 0; }
+.dos-case__story .dos-stack { margin-top: 1.5em; }
+.dos-proof {
+  grid-area: proof;
+  margin: 0;
+  padding: clamp(.625rem, 1.8vw, 1.75rem);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+}
+.dos-proof a, .case-gallery a { display: block; cursor: zoom-in; }
+.dos-proof img, .case-gallery img { width: 100%; height: auto; }
+.dos-proof video { width: auto; height: auto; max-height: min(70svh, 46rem); margin-inline: auto; aspect-ratio: 604 / 1314; }
+.dos-proof figcaption { margin-top: .75rem; text-align: center; color: var(--muted); }
+.dos-case__extra { margin-top: clamp(2rem, 4.5vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--dos-gap);
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lightbox {
+  width: min(96vw, 92rem);
+  max-height: 94dvh;
+  padding: .625rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+.lightbox::backdrop { background: color-mix(in srgb, var(--ink) 35%, var(--paper) 55%); }
+.lightbox__close { position: sticky; z-index: 1; top: 0; display: grid; margin-left: auto; background: var(--paper); }
+.lightbox img { width: 100%; height: auto; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: clip;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 68rem) {
+  .js .header .nav { display: none; }
+  .js .menu-btn { display: inline-grid; }
+}
+@media (max-width: 56rem) {
+  .dos-catalogue__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .dos-catalogue__row .dos-actions { display: flex; grid-column: 2; }
+  .dos-case__layout { grid-template: 'intro' 'proof' 'story' / minmax(0, 1fr); }
+}
+
+@media (max-width: 46rem) {
+  .header__tools { border: 0; padding: 0; }
+  .header .palette-trigger { display: none; }
+  .dos-hero, .dos-apps__grid, .dos-catalogue__row, .case-gallery { grid-template-columns: minmax(0, 1fr); }
+  .dos-hero { padding-top: clamp(1.5rem, 6vw, 2.75rem); }
+  .dos-hero h1 { font-size: clamp(2.125rem, 10.9vw, 4.6rem); }
+  :lang(ja) .dos-hero h1 { font-size: clamp(1.95rem, 8vw, 3.9rem); }
+  .dos-hero__copy { padding-bottom: 1rem; }
+  .dos-apps__grid { gap: 1.8rem; }
+  .dos-apps__grid article + article { padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+  .dos-catalogue__row { gap: 1rem; }
+  .dos-catalogue__row .dos-actions { grid-column: auto; }
+}
+@media (max-width: 27rem) {
+  .header__tools > .theme-menu { display: none; }
+  .dos-section-head { align-items: flex-start; flex-direction: column; gap: .25rem; }
+}
+
+html:not(.js) :is(.palette-trigger, .menu-btn, .header .theme-menu, [data-share-copy], [data-profile-copy], [data-testimonial-open], .dos-home form) { display: none; }
+@media (max-width: 68rem) {
+  html:not(.js) .header__inner { flex-wrap: wrap; }
+  html:not(.js) .nav { display: flex; flex: 1 0 100%; order: 1; margin: 0; gap: .25rem 1rem; }
+}

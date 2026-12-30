@@ -21,9 +21,9 @@ const experiences = [...{ en: experiencesEn, es: experiencesEs, ja: experiencesJ
 const languages = languagesByLocale[lang];
 
 const copy = {
-  es: { kicker: 'Perfil · CV · 2026', location: 'Ubicación', email: 'Correo', experience: 'Experiencia', skills: 'Capacidades', languages: 'Idiomas', education: 'Formación', talk: 'Charla', contact: 'Contacto', back: 'Volver a la web', downloadPdf: 'Descargar PDF', downloadJson: 'Descargar JSON', speak: 'Hablemos', present: 'Actualidad', years: 'años construyendo', index: 'Índice', roleDuration: 'Duración', youtube: 'YouTube' },
-  en: { kicker: 'Profile · CV · 2026', location: 'Location', email: 'Email', experience: 'Experience', skills: 'Skills', languages: 'Languages', education: 'Education', talk: 'Talk', contact: 'Contact', back: 'Back to the site', downloadPdf: 'Download PDF', downloadJson: 'Download JSON', speak: "Let's talk", present: 'Present', years: 'years building', index: 'Index', roleDuration: 'Duration', youtube: 'YouTube' },
-  ja: { kicker: 'プロフィール · CV · 2026', location: '所在地', email: 'メール', experience: '経験', skills: 'スキル', languages: '言語', education: '学歴', talk: '登壇', contact: 'お問い合わせ', back: 'サイトへ戻る', downloadPdf: 'PDFをダウンロード', downloadJson: 'JSONをダウンロード', speak: '話しましょう', present: '現在', years: '年の開発経験', index: '目次', roleDuration: '期間', youtube: 'YouTube' },
+  es: { email: 'Correo', experience: 'Experiencia', skills: 'Capacidades', languages: 'Idiomas', education: 'Formación', talk: 'Charla', contact: 'Contacto', downloadPdf: 'Descargar PDF', downloadJson: 'Descargar JSON', present: 'Actualidad', index: 'Índice', youtube: 'Ver en YouTube' },
+  en: { email: 'Email', experience: 'Experience', skills: 'Skills', languages: 'Languages', education: 'Education', talk: 'Talk', contact: 'Contact', downloadPdf: 'Download PDF', downloadJson: 'Download JSON', present: 'Present', index: 'Contents', youtube: 'Watch on YouTube' },
+  ja: { email: 'メール', experience: '職歴', skills: 'スキル', languages: '言語', education: '学歴', talk: '登壇', contact: 'お問い合わせ', downloadPdf: 'PDFをダウンロード', downloadJson: 'JSONをダウンロード', present: '現在', index: '目次', youtube: 'YouTubeで見る' },
 }[lang];
 
 const months = {
@@ -52,91 +52,73 @@ const formatDuration = (total: number) => {
   const monthLabel = lang === 'es' ? (rest === 1 ? 'mes' : 'meses') : rest === 1 ? 'month' : 'months';
   return [years ? `${years} ${yearLabel}` : '', rest ? `${rest} ${monthLabel}` : ''].filter(Boolean).join(' ');
 };
-const years = Math.max(1, new Date().getFullYear() - 2020);
 ---
 
 <KineticLayout title={`${cv.name} · ${cv.headline}`} description={cv.summary} lang={lang}>
-  <main id="main-content">
-    <section class="dossier-hero" aria-labelledby="cv-title">
+  <main id="main-content" class="dos-wrap dos-cv">
+    <header class="dos-cv__masthead">
       <div>
-        <p class="kicker"><span>{copy.kicker}</span><span>{cv.location}</span></p>
-        <h1 id="cv-title">{cv.name}<span class="hero__period">.</span></h1>
-        <p class="dossier-hero__headline">{cv.headline}</p>
-        <p class="dossier-hero__summary">{cv.summary}</p>
-        <div class="dossier-hero__actions">
-          <a class="btn" href={`/cv/airan-sanchez-cv-${lang}.pdf`} download>{copy.downloadPdf}</a>
-          <a class="btn btn--ghost" href={`/cv/airan-sanchez-resume-${lang}.json`} download>{copy.downloadJson}</a>
-          <a class="link" href={`/${lang}/#contact`}>{copy.speak}</a>
-          <a class="link" href={`/${lang}/`}>{copy.back}</a>
-        </div>
-        <div class="hero__count"><span data-count={years}>0</span><small>{copy.years}</small></div>
+        <h1>{cv.name}</h1>
+        <p class="dos-cv__role">{cv.headline}</p>
+        <p class="dos-cv__summary">{cv.summary}</p>
       </div>
-
-      <div>
-        <figure class="dossier-portrait">
-          <img src="/kinetic/profile.jpg" alt="Airán Sánchez" width="640" height="640" loading="eager" fetchpriority="high" />
-          <figcaption>Airán Sánchez · 2026</figcaption>
-        </figure>
-        <ul class="dossier-contact">
-          <li><span>{copy.location}</span><span>{cv.location}</span></li>
-          <li><a href={`mailto:${cv.email}`}><span>{copy.email}</span><span>{cv.email}</span></a></li>
-          {cv.links.map((link) => (
-            <li><a href={link.url} target="_blank" rel="noreferrer"><span>{link.label}</span><span>↗</span></a></li>
-          ))}
-        </ul>
+      <div class="dos-cv__downloads">
+        <a class="dos-cv__pdf" href={`/cv/airan-sanchez-cv-${lang}.pdf`} download>{copy.downloadPdf}</a>
+        <a href={`/cv/airan-sanchez-resume-${lang}.json`} download>{copy.downloadJson}</a>
       </div>
-    </section>
+    </header>
 
-    <div class="dossier-layout">
-      <aside class="dossier-index" aria-label={copy.index}>
-        <h2>{copy.index}</h2>
+    <div class="dos-cv__layout">
+      <nav class="dos-cv__index" aria-label={copy.index}>
         <a href="#experiencia">{copy.experience}</a>
         <a href="#capacidades">{copy.skills}</a>
         <a href="#formacion">{copy.education}</a>
         <a href="#idiomas">{copy.languages}</a>
         <a href="#charla">{copy.talk}</a>
         <a href="#contacto-cv">{copy.contact}</a>
-      </aside>
+      </nav>
 
       <div>
-        <section class="dossier-section" id="experiencia" aria-labelledby="experiencia-title">
-          <h2 id="experiencia-title">{copy.experience}.</h2>
-          <ol class="timeline">
-            {experiences.map((experience, index) => (
-              <li style={`--i:${index}`}>
-                <time>{formatRange(experience.startDate, experience.endDate)}</time>
+        <section class="dos-cv__section" id="experiencia" aria-labelledby="experiencia-title">
+          <h2 id="experiencia-title">{copy.experience}</h2>
+          <ol class="dos-cv__experience">
+            {experiences.map((experience) => (
+              <li>
+                <div class="dos-cv__dates">
+                  <time datetime={experience.startDate}>{formatRange(experience.startDate, experience.endDate)}</time>
+                  <span>{formatDuration(durationMonths(experience.startDate, experience.endDate))}</span>
+                </div>
                 <div>
                   <h3>{experience.role}</h3>
-                  <p>{experience.company.replace(/ - /g, ' · ')}</p>
-                  <p class="timeline__duration">{formatDuration(durationMonths(experience.startDate, experience.endDate))}</p>
+                  <p class="dos-cv__company">{experience.company.replace(/ - /g, ' · ')}</p>
                   {experience.description && <p>{experience.description}</p>}
-                  <p class="timeline__tech">{experience.technologies.slice(0, 7).join(' · ')}</p>
+                  <p class="dos-index-meta">{experience.technologies.slice(0, 7).join(' · ')}</p>
                 </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section class="dossier-section" id="capacidades" aria-labelledby="capacidades-title">
-          <h2 id="capacidades-title">{copy.skills}.</h2>
+        <section class="dos-cv__section" id="capacidades" aria-labelledby="capacidades-title">
+          <h2 id="capacidades-title">{copy.skills}</h2>
           <ol class="skills">
-            {cv.skills.map((skill, index) => (
-              <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{skill.name}</h3><p>{skill.keywords.join(' · ')}</p></div></li>
+            {cv.skills.map((skill) => (
+              <li><h3>{skill.name}</h3><p>{skill.keywords.join(' · ')}</p></li>
             ))}
           </ol>
         </section>
 
-        <section class="dossier-section" id="formacion" aria-labelledby="formacion-title">
-          <h2 id="formacion-title">{copy.education}.</h2>
+        <section class="dos-cv__section" id="formacion" aria-labelledby="formacion-title">
+          <h2 id="formacion-title">{copy.education}</h2>
           <ol class="skills">
-            {cv.education.map((education, index) => (
-              <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{education.title}</h3><p>{education.description}</p></div></li>
+            {cv.education.map((education) => (
+              <li><h3>{education.title}</h3><p>{education.description}</p></li>
             ))}
           </ol>
         </section>
 
-        <section class="dossier-section" id="idiomas" aria-labelledby="idiomas-title">
-          <h2 id="idiomas-title">{copy.languages}.</h2>
+        <section class="dos-cv__section" id="idiomas" aria-labelledby="idiomas-title">
+          <h2 id="idiomas-title">{copy.languages}</h2>
           <ul class="language-list">
             {languages.map((language) => (
               <li><span>{language.name}</span><span>{language.level}</span></li>
@@ -144,24 +126,23 @@ const years = Math.max(1, new Date().getFullYear() - 2020);
           </ul>
         </section>
 
-        <section class="dossier-section" id="charla" aria-labelledby="charla-title">
-          <h2 id="charla-title">{copy.talk}.</h2>
-          <div class="stack">
-            <article class="stack-card">
-              <p class="kicker"><span>{cv.talk.event}</span><span>{cv.talk.year}</span></p>
-              <h3>{cv.talk.title}</h3>
-              <p>{cv.talk.description}</p>
-              <a class="link" href={cv.talk.url} target="_blank" rel="noreferrer">{copy.youtube} ↗</a>
-            </article>
+        <section class="dos-cv__section" id="charla" aria-labelledby="charla-title">
+          <h2 id="charla-title">{copy.talk}</h2>
+          <div class="dos-cv__talk">
+            <p class="dos-index-meta">{cv.talk.event} · {cv.talk.year}</p>
+            <h3>{cv.talk.title}</h3>
+            <p>{cv.talk.description}</p>
+            <a href={cv.talk.url} target="_blank" rel="noreferrer">{copy.youtube}</a>
           </div>
         </section>
 
-        <section class="dossier-section" id="contacto-cv" aria-labelledby="contacto-cv-title">
-          <h2 id="contacto-cv-title">{copy.contact}.</h2>
-          <ul class="dossier-contact">
-            <li><a href={`mailto:${cv.email}`}><span>{copy.email}</span><span>{cv.email}</span></a></li>
+        <section class="dos-cv__section" id="contacto-cv" aria-labelledby="contacto-cv-title">
+          <h2 id="contacto-cv-title">{copy.contact}</h2>
+          <p>{cv.location}</p>
+          <ul class="dos-cv__contact">
+            <li><a href={`mailto:${cv.email}`}>{copy.email}: {cv.email}</a></li>
             {cv.links.map((link) => (
-              <li><a href={link.url} target="_blank" rel="noreferrer"><span>{link.label}</span><span>↗</span></a></li>
+              <li><a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></li>
             ))}
           </ul>
         </section>
@@ -169,7 +150,4 @@ const years = Math.max(1, new Date().getFullYear() - 2020);
     </div>
   </main>
 
-  <script>
-    import '../../scripts/kinetic-home';
-  </script>
 </KineticLayout>

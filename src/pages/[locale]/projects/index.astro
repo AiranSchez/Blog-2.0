@@ -1,88 +1,37 @@
 ---
 import KineticLayout from '../../../layouts/KineticLayout.astro';
-import { selectedWorkByLocale, type PortfolioLocale } from '../../../data/portfolio-content';
-import { japonesAppCopy } from '../../../data/japonesapp';
+import { portfolioLocales, projectIndexCopy, publishedProjects, type PortfolioLocale } from '../../../data/portfolio-content';
 import { getLangFromUrl } from '../../../services/i18n';
 
 export const prerender = true;
 export function getStaticPaths() {
-  return ['en', 'es', 'ja'].map((locale) => ({ params: { locale } }));
+  return portfolioLocales.map((locale) => ({ params: { locale } }));
 }
-const lang = getLangFromUrl(Astro.url) as PortfolioLocale;
-const copy = japonesAppCopy[lang];
-const projects = selectedWorkByLocale[lang].filter((project) => project.published);
-const project = projects[0];
 
-const pageCopy = {
-  es: { title: 'PROYECTOS.', back: 'Volver al inicio', view: 'Ver el caso', stack: 'Stack', status: 'Estado' },
-  en: { title: 'PROJECTS.', back: 'Back home', view: 'View the case', stack: 'Stack', status: 'Status' },
-  ja: { title: 'プロジェクト。', back: 'ホームへ戻る', view: 'ケースを見る', stack: 'スタック', status: '状態' },
-}[lang];
-const loglens = {
-  es: { status: 'Aplicación web', context: 'Encuentra incidencias, patrones repetidos y actividad a lo largo del tiempo sin subir tus logs a un servidor.', contribution: 'Motor en Blood y WebAssembly, con una demo de 55.000 registros ficticios.', cta: 'Abrir LogLens', alt: 'Panel de análisis de LogLens con datos ficticios' },
-  en: { status: 'Web app', context: 'Find incidents, recurring patterns and activity over time without uploading your logs to a server.', contribution: 'Built with Blood and WebAssembly, including a 55,000-record synthetic demo.', cta: 'Open LogLens', alt: 'LogLens analysis dashboard with synthetic data' },
-  ja: { status: 'Webアプリ', context: 'ログをサーバーに送信せず、インシデントや繰り返しパターン、時系列の活動を調査できます。', contribution: 'BloodとWebAssemblyで構築。55,000件のサンプルログで試せます。', cta: 'LogLensを開く', alt: 'サンプルデータを表示したLogLensの分析画面' },
-}[lang];
+const lang = getLangFromUrl(Astro.url) as PortfolioLocale;
+const copy = projectIndexCopy[lang];
+const projects = publishedProjects(lang);
 ---
 
-<KineticLayout title={`${copy.projects} · Airán Sánchez`} description={copy.indexSummary} lang={lang}>
-  <main id="main-content">
-    <section class="page-hero" aria-labelledby="projects-title">
-      <p class="kicker"><span>{copy.projects}</span><span>2026</span></p>
-      <h1 id="projects-title" class="page-hero__display"><span><span>{pageCopy.title}</span></span></h1>
-      <p class="lede">{copy.indexSummary}</p>
-      <div class="hero__actions">
-        <a class="link" href={`/${lang}/`}>{pageCopy.back}</a>
-      </div>
-    </section>
+<KineticLayout title={`${copy.applications} · Airán Sánchez`} description={copy.intro} lang={lang}>
+  <main id="main-content" class="dos-wrap dos-catalogue">
+    <h1>{copy.applications}</h1>
+    <p class="dos-lede">{copy.intro}</p>
 
-    <section class="scene" aria-label={copy.projects}>
-      {project ? (
-        <article class="project-index">
-          <a class="project-index__media" href={project.href} aria-label={`${project.title}: ${pageCopy.view}`}>
-            {project.image ? (
-              <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="eager" />
-            ) : (
-              <div class="project-index__fallback" aria-hidden="true"></div>
-            )}
-          </a>
-          <div class="project-index__copy">
-            <p class="meta"><span>{project.status}</span><span>2026</span></p>
-            <h2>{project.title}</h2>
-            <p>{project.context}</p>
-            <p>{project.contribution}</p>
-            <div class="tag-list" aria-label={pageCopy.stack}>
-              {project.technologies.map((technology) => <span class="tag">{technology}</span>)}
-            </div>
-            <a class="btn" href={project.href}>{pageCopy.view}</a>
-          </div>
-        </article>
-      ) : (
-        <p class="empty-state">{copy.indexSummary}</p>
-      )}
-      <article class="project-index">
-        <a class="project-index__media loglens-preview" href={`/loglens/?lang=${lang}`} aria-label={loglens.cta}>
-          <img src="/loglens/social.png" alt={loglens.alt} width="1200" height="630" loading="lazy" />
-        </a>
-        <div class="project-index__copy">
-          <p class="meta"><span>{loglens.status}</span><span>2026</span></p>
-          <h2>LogLens</h2>
-          <p>{loglens.context}</p>
-          <p>{loglens.contribution}</p>
-          <div class="tag-list" aria-label={pageCopy.stack}>
-            {['Blood', 'WebAssembly', 'TypeScript'].map(technology => <span class="tag">{technology}</span>)}
-          </div>
-          <a class="btn" href={`/loglens/?lang=${lang}`}>{loglens.cta}</a>
+    {projects.map(({ title, cover, text, href, technologies, primaryHref }, index) => (
+      <article class="dos-catalogue__row">
+        <img {...cover} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
+        <div>
+          <p class="dos-status">{text.status}</p>
+          <h2><a href={href}>{title}</a></h2>
+          <p>{text.summary} {text.focus}</p>
+          <p class="dos-status">{technologies.join(' · ')}</p>
+        </div>
+        <div class="dos-actions">
+          <a href={href}>{copy.detail}<span class="sr-only">: {title}</span></a>
+          <a href={primaryHref}>{text.primary}</a>
         </div>
       </article>
-    </section>
+    ))}
   </main>
 </KineticLayout>
-
-<style>
-  .loglens-preview img {
-    height: auto;
-    max-height: none;
-    object-fit: contain;
-  }
-</style>

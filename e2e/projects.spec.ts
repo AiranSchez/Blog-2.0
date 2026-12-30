@@ -1,18 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-const locales = [
-  { locale: 'es', projects: 'Proyectos' },
-  { locale: 'en', projects: 'Projects' },
-  { locale: 'ja', projects: 'プロジェクト' },
-] as const;
+const locales = ['es', 'en', 'ja'] as const;
 
-for (const { locale } of locales) {
-  test(`${locale} connects the real project from home`, async ({ page }) => {
+for (const locale of locales) {
+  test(`${locale} connects home, catalogue and the JaponesApp recording`, async ({ page }) => {
     await page.goto(`/${locale}/`);
-    const card = page.locator('#work article').filter({ hasText: 'JaponesApp' });
-    await expect(card).toHaveCount(1);
-    await card.getByRole('link').click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/projects/japonesapp/`));
+    await page.locator(`#work a[href="/${locale}/projects/"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/projects/$`));
+    await expect(page.locator('main article h2')).toHaveText(['LogLens', 'JaponesApp']);
+    await page.getByRole('link', { name: 'JaponesApp', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/projects/japonesapp/$`));
+    await page.locator('main a[href="#recording"]').click();
+    await expect(page).toHaveURL(/#recording$/);
     await expect(page.getByRole('heading', { name: 'JaponesApp', exact: true })).toBeVisible();
     const video = page.locator('video');
     await expect(video).toHaveAttribute('controls', '');
@@ -21,16 +20,17 @@ for (const { locale } of locales) {
     await expect(video.locator('source')).toHaveAttribute('src', '/kinetic/project-showcase.mp4');
     await page.locator('main a[href="/' + locale + '/projects/"]').first().click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/projects/`));
-    await expect(page.locator('main .project-index')).toHaveCount(2);
-    await expect(page.locator('main .project-index').filter({ has: page.getByRole('heading', { name: 'JaponesApp', exact: true }) })).toHaveCount(1);
+    await expect(page.locator('main article h2')).toHaveText(['LogLens', 'JaponesApp']);
   });
 
   test(`${locale} opens LogLens in the portfolio language and analyzes locally`, async ({ page }) => {
-    await page.goto(`/${locale}/projects/`);
-    const card = page.locator('main .project-index').filter({ has: page.getByRole('heading', { name: 'LogLens', exact: true }) });
-    await expect(card).toHaveCount(1);
+    await page.goto(`/${locale}/`);
+    await page.locator(`#work a[href="/${locale}/projects/"]`).click();
+    await page.getByRole('link', { name: 'LogLens', exact: true }).click();
+    await expect(page.locator('main h1')).toHaveText('LogLens');
+    await expect(page.locator('main a[href="https://github.com/AiranSchez/loglens"]')).toBeVisible();
     const wasm = page.waitForResponse(response => response.url().endsWith('.wasm'));
-    await card.locator('a.btn').click();
+    await page.locator(`main a[href="/loglens/?lang=${locale}"]`).click();
     await expect(page).toHaveURL(new RegExp(`/loglens/\\?lang=${locale}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     expect((await wasm).headers()['content-type']).toContain('application/wasm');
@@ -78,21 +78,29 @@ test('media is local, has a poster, and plays only on request', async ({ page, r
   await video.evaluate((element: HTMLVideoElement) => element.pause());
 });
 
-test('project routes keep their translation when switching language', async ({ page }) => {
-  await page.goto('/es/projects/japonesapp/');
-  await page.locator('.lang-switch--header a[href="/ja/projects/japonesapp/"]').click();
-  await expect(page).toHaveURL(/\/ja\/projects\/japonesapp\//);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
-});
+for (const path of ['projects/', 'projects/japonesapp/', 'projects/loglens/']) {
+  test(`${path} keeps its alternates and page when switching language`, async ({ page }) => {
+    await page.goto(`/es/${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
+    for (const locale of locales) {
+      const link = page.locator(`.lang-switch--header a[hreflang="${locale}"]`);
+      await expect(link).toHaveAttribute('href', `/${locale}/${path}`);
+    }
+    await page.locator('.lang-switch--header summary').click();
+    await page.locator('.lang-switch--header a[hreflang="ja"]').click();
+    await expect(page).toHaveURL(`/ja/${path}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  });
+}
 
-for (const width of [320, 375, 414, 768, 1280]) {
+for (const width of [320, 375, 414, 768, 1280, 1536]) {
   test(`new project surfaces fit ${width}px in every language`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const { locale } of locales) {
-      for (const path of ['', 'projects/', 'projects/japonesapp/']) {
+    for (const locale of locales) {
+      for (const path of ['projects/', 'projects/japonesapp/', 'projects/loglens/']) {
         await page.goto(`/${locale}/${path}`);
-        const overflowing = await page.locator('.page-hero, .project-index, .case-layout, .stack, .timeline, .footer').evaluateAll(elements => elements.filter(element => {
+        const overflowing = await page.locator('.dos-catalogue, .dos-catalogue__row, .dos-case, .dos-proof, .footer').evaluateAll(elements => elements.filter(element => {
           const bounds = element.getBoundingClientRect();
           return bounds.left < -1 || bounds.right > window.innerWidth + 1 || element.scrollWidth > element.clientWidth + 1;
         }).map(element => element.className));
@@ -102,14 +110,11 @@ for (const width of [320, 375, 414, 768, 1280]) {
   });
 }
 
-test('the featured home recording is the real Kyoto-style navigation and autoplays muted', async ({ page }) => {
+test('the home video link opens the recording anchor without autoplay', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/es/');
-  const video = page.locator('#work video');
-  await expect(video).toHaveAttribute('poster', '/kinetic/project-showcase-poster.png');
-  await expect(video).toHaveAttribute('autoplay', '');
-  await expect(video).toHaveAttribute('muted', '');
-  await expect(video).toHaveAttribute('loop', '');
-  await expect(video).not.toHaveAttribute('controls');
-  await expect(video.locator('source')).toHaveAttribute('src', '/kinetic/project-showcase.mp4');
+  await page.locator('#work').getByRole('link', { name: 'Ver vídeo' }).click();
+  await expect(page).toHaveURL('/es/projects/japonesapp/#recording');
+  await expect(page.locator('#recording video')).toBeInViewport();
+  expect(await page.locator('#recording video').evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
 });

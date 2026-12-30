@@ -26,31 +26,26 @@ const posts = allPosts
       tags: post.data.tags,
       category: post.data.category,
       draft: post.data.draft,
-      featuredImage: post.data.featuredImage,
     },
   }));
 
 const copy = {
-  es: { kicker: 'Blog · Notas de campo', title: 'BLOG.', description: 'Un cuaderno de trabajo sobre software, testing, equipos y el oficio que hay detrás de los sistemas mantenibles.', back: 'Volver al inicio', rss: 'Suscribirse por RSS' },
-  en: { kicker: 'Blog · Field notes', title: 'BLOG.', description: 'A working notebook about software, testing, teams and the craft behind maintainable systems.', back: 'Back home', rss: 'Subscribe via RSS' },
-  ja: { kicker: 'ブログ · フィールドノート', title: 'ブログ。', description: 'ソフトウェア、テスト、チーム、そして保守しやすいシステムを作る技術についてのノートです。', back: 'ホームへ戻る', rss: 'RSSで購読する' },
+  es: { title: 'Blog', description: 'Notas sobre software, datos, testing y cómo trabajamos en equipo.', rss: 'Suscribirse por RSS' },
+  en: { title: 'Blog', description: 'Notes on software, data, testing and how we work together.', rss: 'Subscribe via RSS' },
+  ja: { title: 'ブログ', description: 'ソフトウェア、データ、テスト、チームでの仕事についてのノートです。', rss: 'RSSで購読する' },
 }[lang];
 ---
 
 <KineticLayout title={`${copy.title} · Airán Sánchez`} description={copy.description} lang={lang} rssHref={`/${lang}/blog/feed.xml`}>
-  <main id="main-content">
-    <section class="page-hero" aria-labelledby="blog-title">
-      <p class="kicker"><span>{copy.kicker}</span></p>
-      <h1 id="blog-title" class="page-hero__display"><span><span>{copy.title}</span></span></h1>
-      <p class="lede">{copy.description}</p>
-      <div class="hero__actions">
-        <a class="link" href={`/${lang}/`}>{copy.back}</a>
-        <a class="link" href={`/${lang}/blog/feed.xml`} type="application/rss+xml">{copy.rss} ↗</a>
+  <main id="main-content" class="dos-wrap dos-blog">
+    <header class="dos-index-masthead">
+      <div>
+        <h1>{copy.title}</h1>
+        <p>{copy.description}</p>
       </div>
-    </section>
+      <a href={`/${lang}/blog/feed.xml`} type="application/rss+xml">{copy.rss}</a>
+    </header>
 
-    <section class="scene blog-archive" aria-label={copy.title}>
-      <BlogGrid posts={posts} locale={lang} client:load />
-    </section>
+    <BlogGrid posts={posts} locale={lang} client:load />
   </main>
 </KineticLayout>

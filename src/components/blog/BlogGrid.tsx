@@ -1,9 +1,5 @@
 import { articlePath } from '../../features/blog/routes';
-/**
- * Hallmark · genre: atmospheric · macrostructure: Ecosystem Index
- * design-system: studied-DNA · designed-as-app
- */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 interface BlogPost {
   id: string;
@@ -15,7 +11,6 @@ interface BlogPost {
     tags: string[];
     category: 'web' | 'data' | 'craft';
     draft: boolean;
-    featuredImage?: string;
   };
   readingMinutes?: number;
 }
@@ -27,12 +22,9 @@ interface BlogGridProps {
 
 const copy = {
   en: {
-    tags: 'Topics',
     years: 'Year',
     allYears: 'All years',
     clear: 'Clear filters',
-    filters: 'Article filters',
-    tagsLabel: 'Topics',
     categoriesLabel: 'Categories',
     allCategories: 'All',
     categories: { web: 'Web', data: 'Data', craft: 'Craft' },
@@ -42,16 +34,12 @@ const copy = {
     next: 'Next',
     empty: 'No articles match these filters.',
     latest: 'Latest article',
-    read: 'Read article',
     count: (value: number) => `${value} ${value === 1 ? 'article' : 'articles'}`,
   },
   es: {
-    tags: 'Temas',
     years: 'Año',
     allYears: 'Todos los años',
     clear: 'Limpiar filtros',
-    filters: 'Filtros de artículos',
-    tagsLabel: 'Temas',
     categoriesLabel: 'Categorías',
     allCategories: 'Todas',
     categories: { web: 'Web', data: 'Datos', craft: 'Oficio' },
@@ -61,16 +49,12 @@ const copy = {
     next: 'Siguiente',
     empty: 'No hay artículos con estos filtros.',
     latest: 'Último artículo',
-    read: 'Leer artículo',
     count: (value: number) => `${value} ${value === 1 ? 'artículo' : 'artículos'}`,
   },
   ja: {
-    tags: 'テーマ',
     years: '年',
     allYears: 'すべての年',
     clear: 'フィルターを解除',
-    filters: '記事のフィルター',
-    tagsLabel: 'テーマ',
     categoriesLabel: 'カテゴリー',
     allCategories: 'すべて',
     categories: { web: 'Web', data: 'データ', craft: '仕事' },
@@ -80,7 +64,6 @@ const copy = {
     next: '次へ',
     empty: '条件に一致する記事がありません。',
     latest: '最新の記事',
-    read: '記事を読む',
     count: (value: number) => `${value}件の記事`,
   },
 } as const;
@@ -94,6 +77,7 @@ export default function BlogGrid({ posts, locale }: BlogGridProps) {
   const [category, setCategory] = useState<'all' | 'web' | 'data' | 'craft'>('all');
   const [page, setPage] = useState(1);
   const perPage = 6;
+  const results = useRef<HTMLDivElement>(null);
 
   const strings = copy[locale as keyof typeof copy] || copy.en;
 
@@ -167,11 +151,19 @@ export default function BlogGrid({ posts, locale }: BlogGridProps) {
   const pageCount = Math.max(1, Math.ceil(filteredPosts.length / perPage));
   const currentPage = Math.min(page, pageCount);
   const pagePosts = filteredPosts.slice((currentPage - 1) * perPage, currentPage * perPage);
-  const [leadPost, ...archivePosts] = pagePosts;
   const hasFilters = selectedTags.length > 0 || selectedYear !== null || category !== 'all';
 
+  const leadPost = !hasFilters && currentPage === 1 ? pagePosts[0] : undefined;
+  const archivePosts = leadPost ? pagePosts.slice(1) : pagePosts;
+
+  const goToPage = (value: number) => {
+    setPage(value);
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView();
+  };
+
   return (
-    <div className="blog-ecosystem">
+    <div className="dos-blog-index">
       <div className="index-filter">
         <div className="index-filter__tabs" role="group" aria-label={strings.categoriesLabel}>
           <button
@@ -241,98 +233,56 @@ export default function BlogGrid({ posts, locale }: BlogGridProps) {
         </div>
       </div>
 
-      {!leadPost ? (
-        <p className="empty-state">{strings.empty}</p>
-      ) : (
-        <>
+      <div className="dos-blog-results" ref={results} tabIndex={-1}>
+        {leadPost && (
           <article className="article-lead">
-            {leadPost.data.featuredImage ? (
-              <img
-                className="article-lead__image"
-                src={leadPost.data.featuredImage}
-                alt=""
-                loading="eager"
-              />
-            ) : (
-              <div className="article-lead__image article-lead__image--fallback" aria-hidden="true" />
-            )}
+            <div className="dos-article-list__meta">
+              <strong>{strings.latest}</strong>
+              <time dateTime={new Date(leadPost.data.date).toISOString()}>{formatDate(leadPost.data.date)}</time>
+              <span>{strings.categories[leadPost.data.category]} · {leadPost.readingMinutes} {strings.minutes}</span>
+            </div>
             <div className="article-lead__copy">
-              <span className="meta">
-                {strings.latest} · {formatDate(leadPost.data.date)} · {leadPost.readingMinutes} {strings.minutes}
-              </span>
               <h2 className="article-lead__title">
                 <a href={articleHref(locale, leadPost.slug)}>{leadPost.data.title}</a>
               </h2>
               <p className="article-lead__description">{leadPost.data.description}</p>
-              <div className="tag-list" aria-label={strings.tagsLabel}>
-                {leadPost.data.tags.slice(0, 5).map((tag) => (
-                  <span className="tag" key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="archive-action">
-                <a className="text-link" href={articleHref(locale, leadPost.slug)}>
-                  {strings.read}
-                </a>
-              </div>
             </div>
           </article>
+        )}
 
-          <ul className="article-ecosystem">
-            {archivePosts.map((post, index) => (
-              <li
-                className={`article-card ${index % 5 === 0 ? 'article-card--wide' : ''}`}
-                key={post.id}
-              >
-                <a href={articleHref(locale, post.slug)}>
-                  {post.data.featuredImage ? (
-                    <img src={post.data.featuredImage} alt="" loading="lazy" />
-                  ) : (
-                    <div className="article-card__fallback" aria-hidden="true" />
-                  )}
-                  <div className="article-card__copy">
-                    <div className="article-card__meta">
-                      <time dateTime={new Date(post.data.date).toISOString()}>
-                        {formatDate(post.data.date)}
-                      </time>
-                      <span>{post.readingMinutes} {strings.minutes}</span>
-                    </div>
-                    <h2>{post.data.title}</h2>
-                    <p>{post.data.description}</p>
-                    <div className="tag-list" aria-label={strings.tagsLabel}>
-                      {post.data.tags.slice(0, 3).map((tag) => (
-                        <span className="tag" key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
+        {pagePosts.length === 0 && <p className="empty-state">{strings.empty}</p>}
+        <ul className="dos-article-list">
+          {archivePosts.map((post) => (
+            <li className="article-card" key={post.id}>
+              <div className="dos-article-list__meta">
+                <time dateTime={new Date(post.data.date).toISOString()}>{formatDate(post.data.date)}</time>
+                <span>{strings.categories[post.data.category]} · {post.readingMinutes} {strings.minutes}</span>
+              </div>
+              <div>
+                <h2><a href={articleHref(locale, post.slug)}>{post.data.title}</a></h2>
+                <p>{post.data.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-          {pageCount > 1 && (
-            <nav className="pagination" aria-label={strings.pagination}>
-              <button type="button" onClick={() => setPage(Math.max(1, currentPage - 1))} disabled={currentPage === 1}>
-                ← {strings.previous}
-              </button>
-              {Array.from({ length: pageCount }, (_, index) => index + 1).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={value === currentPage ? 'is-active' : ''}
-                  aria-current={value === currentPage ? 'page' : undefined}
-                  onClick={() => setPage(value)}
-                >
-                  {value}
-                </button>
-              ))}
-              <button type="button" onClick={() => setPage(Math.min(pageCount, currentPage + 1))} disabled={currentPage === pageCount}>
-                {strings.next} →
-              </button>
-            </nav>
-          )}
-        </>
+      {pageCount > 1 && (
+        <nav className="pagination" aria-label={strings.pagination}>
+          <button type="button" onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}>{strings.previous}</button>
+          {Array.from({ length: pageCount }, (_, index) => index + 1).map((value) => (
+            <button
+              key={value}
+              type="button"
+              className={value === currentPage ? 'is-active' : ''}
+              aria-current={value === currentPage ? 'page' : undefined}
+              onClick={() => goToPage(value)}
+            >
+              {value}
+            </button>
+          ))}
+          <button type="button" onClick={() => goToPage(currentPage + 1)} disabled={currentPage === pageCount}>{strings.next}</button>
+        </nav>
       )}
     </div>
   );

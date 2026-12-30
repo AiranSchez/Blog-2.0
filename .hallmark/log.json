@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-30",
+    "scope": "segunda parte de la portada, blog, podcast y CV",
+    "genre": "editorial",
+    "macrostructure": "Cuaderno / archivo de radio / expediente",
+    "theme": "Dos orillas",
+    "enrichment": "portada real de La Techtulia; sin cambios en el hero ilustrado",
+    "brief": "Conservar la apertura y las aplicaciones aprobadas, sin trasladar el diseño antiguo a las piezas editoriales.",
+    "designSystem": "design.md"
+  },
+  {
+    "date": "2026-12-30",
+    "scope": "portada, catálogo, fichas y shell compartido",
+    "genre": "editorial",
+    "macrostructure": "Apertura ilustrada / índice de aplicaciones / ficha Workbench",
+    "theme": "Dos orillas",
+    "nav": "Masthead con retrato y utilidades",
+    "footer": "Colofón compacto con legales y RSS",
+    "enrichment": "SVG originales del Teide, Tokio y tren con capas de día y noche",
+    "brief": "Referencia final aprobada: dos aplicaciones visibles antes de blog y podcast, y prueba real del producto en cada ficha.",
+    "designSystem": "design.md"
+  },
+  {
     "date": "2026-10-30",
     "scope": "home + shared visual system + projects + contact",
     "theme": "custom — Carbon / Citron",
