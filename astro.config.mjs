@@ -9,6 +9,20 @@ import legacyRoutes from './src/data/blog-legacy-routes.json';
 
 // https://astro.build/config
 export default defineConfig({
+  vite: {
+    plugins: [{
+      name: 'loglens-static-entry',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          // Vite dev does not resolve directory indexes in public/.
+          if (req.url && /^\/loglens\/?(?:\?|$)/.test(req.url)) {
+            req.url = req.url.replace(/^\/loglens\/?(?=\?|$)/, '/loglens/index.html');
+          }
+          next();
+        });
+      },
+    }],
+  },
   redirects: Object.fromEntries(legacyRoutes.filter(route => route.oldPath !== route.newPath)
     .map(route => [route.oldPath, { status: 301, destination: route.newPath }])),
   site: 'https://airanschez.tech', // Update with your actual domain

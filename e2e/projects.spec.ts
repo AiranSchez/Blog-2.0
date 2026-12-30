@@ -21,8 +21,26 @@ for (const { locale } of locales) {
     await expect(video.locator('source')).toHaveAttribute('src', '/kinetic/project-showcase.mp4');
     await page.locator('main a[href="/' + locale + '/projects/"]').first().click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/projects/`));
-    await expect(page.locator('main article')).toHaveCount(1);
-    await expect(page.locator('main article')).toContainText('JaponesApp');
+    await expect(page.locator('main .project-index')).toHaveCount(2);
+    await expect(page.locator('main .project-index').filter({ has: page.getByRole('heading', { name: 'JaponesApp', exact: true }) })).toHaveCount(1);
+  });
+
+  test(`${locale} opens LogLens in the portfolio language and analyzes locally`, async ({ page }) => {
+    await page.goto(`/${locale}/projects/`);
+    const card = page.locator('main .project-index').filter({ has: page.getByRole('heading', { name: 'LogLens', exact: true }) });
+    await expect(card).toHaveCount(1);
+    const wasm = page.waitForResponse(response => response.url().endsWith('.wasm'));
+    await card.locator('a.btn').click();
+    await expect(page).toHaveURL(new RegExp(`/loglens/\\?lang=${locale}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    expect((await wasm).headers()['content-type']).toContain('application/wasm');
+    await expect(page.locator('#file')).toBeEnabled();
+    await page.locator('#file').setInputFiles({
+      name: 'synthetic-release.log', mimeType: 'text/plain',
+      buffer: Buffer.from('2026-01-01T10:00:00Z ERROR [api] Synthetic release test'),
+    });
+    await expect(page.locator('#results')).toBeVisible();
+    await expect(page.locator('.diagnosis-stats dd')).toHaveText(['1', '1', '0', '0']);
   });
 
   test(`${locale} presents the actual project without a quiz`, async ({ page }) => {

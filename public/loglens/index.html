@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" translate="no" class="notranslate">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39;; worker-src &#39;self&#39; blob:; font-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="utf-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Analiza y filtra un archivo de logs local sin enviarlo fuera del navegador.">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" type="image/svg+xml" href="/loglens/favicon.svg">
+    <link rel="canonical" href="https://www.airanschez.com/loglens/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LogLens · Local log analyzer">
+    <meta property="og:description" content="Find incidents, reduce noise and investigate logs privately in your browser. Powered by Blood and WebAssembly.">
+    <meta property="og:url" content="https://www.airanschez.com/loglens/">
+    <meta property="og:image" content="https://www.airanschez.com/loglens/social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="LogLens dashboard displaying a synthetic log analysis and incident radar">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>LogLens · Analizador local de logs</title>
+    <script type="module" crossorigin src="/loglens/assets/index-ceh0yUzL.js"></script>
+    <link rel="stylesheet" crossorigin href="/loglens/assets/index-CGb_UJ7d.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap top">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 10h10M8 15h7M8 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="19" r="5" stroke="currentColor" stroke-width="2"/><path d="m25 23 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h1>LogLens<span class="brand-slash" aria-hidden="true">/</span></h1><span class="version">v0.10.0</span>
+        </div>
+        <div class="header-actions">
+          <span class="privacy-label"><span class="privacy-dot"></span><span data-en="Local processing">Procesamiento local</span></span>
+          <div class="appearance-controls">
+            <label class="sr-only" for="language" data-en="Language">Idioma</label>
+            <select id="language"><option value="es">ES</option><option value="en">EN</option><option value="ja" lang="ja">日本語</option></select>
+            <label class="sr-only" for="palette" data-en="Color palette">Paleta de colores</label>
+            <div class="palette-control"><span class="palette-swatch" aria-hidden="true"></span><select id="palette"><option value="pulse">Pulse</option><option value="ocean">Ocean</option><option value="ember">Ember</option><option value="iris">Iris</option></select></div>
+          </div>
+          <button type="button" id="theme" aria-pressed="false" data-en="Dark mode">Modo oscuro</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="drop" class="panel" aria-labelledby="file-title">
+        <div class="upload-intro">
+          <p class="upload-kicker" data-en="Local log analyzer">Analizador local de logs</p>
+          <h2 id="file-title" data-en="See what matters in your logs.">Entiende tus logs de un vistazo.</h2>
+          <p data-en="Find errors, warnings and recurring activity. Explore the timeline without uploading your data to a server.">Detecta errores, avisos y actividad repetitiva. Explora la cronología sin enviar tus datos a ningún servidor.</p>
+          <div class="demo-preview">
+            <div class="preview-head"><span data-en="Synthetic example">Ejemplo ficticio</span><span>UTC</span></div>
+            <ol class="preview-events" aria-label="Ejemplo de cronología" data-en-aria="Example timeline">
+              <li><time>09:08:01</time><span class="preview-level" data-level="WARN">WARN</span><span>Queue response delayed</span></li>
+              <li><time>09:08:06</time><span class="preview-level" data-level="ERROR">ERROR</span><span>Connection timed out</span></li>
+              <li><time>09:08:25</time><span class="preview-level" data-level="INFO">INFO</span><span>Job completed after retry</span></li>
+            </ol>
+            <p class="preview-note" data-en="One incident, three signals. The original logs remain accessible.">Una incidencia, tres señales. Los registros originales siguen accesibles.</p>
+          </div>
+        </div>
+        <div class="upload-side">
+        <div class="upload-box">
+          <div class="upload-instruction">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong data-en="Drop a log file here">Arrastra un archivo de logs aquí</strong><p data-en="CSV, JSONL, NDJSON, TXT or LOG · up to 100 MiB">CSV, JSONL, NDJSON, TXT o LOG · hasta 100 MiB</p></div>
+          </div>
+          <div class="controls upload-fields">
+          <div class="field"><label for="format" data-en="Format">Formato</label>
+            <select id="format">
+              <option value="" data-en="Auto by extension">Automático por extensión</option>
+              <option value="csv">CSV</option>
+              <option value="jsonl">JSONL / NDJSON</option>
+              <option value="text" data-en="Plain text">Texto plano</option>
+            </select>
+          </div>
+          <div class="field"><label for="file" data-en="Log file">Archivo de logs</label><div class="file-picker"><span id="picker-caption" aria-hidden="true">Seleccionar archivo</span><input id="file" type="file" aria-describedby="limits" disabled></div></div>
+          </div>
+          <details class="upload-limits"><summary data-en="Import limits">Límites de importación</summary><small id="limits" class="muted" data-en="One file, up to 100 MiB and 500,000 records. Max. 64 KiB per line or CSV field, 128 columns and 256 services. Large files may require a desktop computer.">Un archivo, hasta 100 MiB y 500 000 registros. Máx. 64 KiB por línea o campo CSV, 128 columnas y 256 servicios. Los archivos grandes pueden requerir un ordenador.</small></details>
+        </div>
+        <div class="demo-strip"><div><strong data-en="No file at hand?">¿No tienes un archivo a mano?</strong><p data-en="55,000 synthetic records · 77 MiB · 6 hours of activity.">55.000 registros ficticios · 77 MiB · 6 horas de actividad.</p></div><button type="button" id="demo" class="primary" data-en="Try the demo" disabled>Probar demo</button></div>
+        <div class="actions">
+          <button id="cancel" type="button" hidden data-en="Cancel">Cancelar</button>
+          <button id="clear" type="button" hidden data-en="Clear">Limpiar</button>
+          <button id="retry" type="button" hidden data-en="Restart engine">Reiniciar motor</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Iniciando motor…</p>
+        <div id="analysis-progress" class="analysis-progress" hidden>
+          <label for="progress-bar" id="progress-stage"></label>
+          <progress id="progress-bar" max="100"></progress>
+        </div>
+        </div>
+      </section>
+      <section id="results" aria-labelledby="results-title" hidden>
+        <div class="results-head">
+          <div><h2 id="results-title" data-en="Results">Resultados</h2><span id="sample-indicator" class="sample-indicator" data-en="Demo · synthetic data" hidden>Demo · datos ficticios</span></div>
+          <div class="actions report-export">
+            <button id="brief-open" type="button" class="primary" disabled data-en="Shareable report">Informe compartible</button>
+            <button id="download" type="button" title="Puede contener datos sensibles." data-en-title="May contain sensitive data." disabled data-en="Download Markdown">Descargar Markdown</button>
+          </div>
+        </div>
+        <section id="import-metrics" class="import-metrics" aria-label="Rendimiento de la importación" data-en-aria="Import performance" hidden>
+          <dl>
+            <div class="engine-metric">
+              <dt data-en="Blood engine" title="Tiempo del motor Blood" data-en-title="Blood engine time">Motor Blood</dt>
+              <dd id="engine-time"></dd>
+              <small id="engine-calls"></small>
+            </div>
+            <div>
+              <dt data-en="File size">Tamaño</dt>
+              <dd id="file-size"></dd>
+              <small id="file-name"></small>
+            </div>
+            <div>
+              <dt data-en="Records / sec">Registros/s</dt>
+              <dd id="engine-throughput"></dd>
+            </div>
+          </dl>
+          <div class="metric-caption"><span data-en="Initial WASM time · excluding reads and rendering">Tiempo WASM inicial · sin lectura ni renderizado</span><span id="last-query-time" hidden></span></div>
+        </section>
+      <details id="filters-panel" class="panel disclosure" hidden>
+        <summary id="filters-title" data-en="Search filters">Filtros de búsqueda</summary>
+        <form id="filters">
+          <div class="controls">
+            <div class="field"><label for="level" data-en="Level">Nivel</label><select id="level"></select></div>
+            <div class="field"><label for="service" data-en="Service">Servicio</label><select id="service"></select></div>
+            <label><span data-en="Contains">Contiene</span> <input id="contains" type="search" maxlength="256" aria-describedby="filter-help"></label>
+            <label><span data-en="From UTC">Desde UTC</span> <input id="from" type="text" maxlength="48" placeholder="2026-01-01T10:00:00Z" spellcheck="false"></label>
+            <label><span data-en="To UTC">Hasta UTC</span> <input id="to" type="text" maxlength="48" placeholder="2026-01-01T10:02:00Z" spellcheck="false"></label>
+          </div>
+          <p id="filter-help" class="muted" data-en="Search is case- and accent-sensitive (up to 256 bytes). The start is inclusive; the end is exclusive. Use RFC 3339 dates with a time zone.">La búsqueda distingue mayúsculas y acentos (hasta 256 bytes). El inicio se incluye; el final no. Escribe fechas RFC 3339 con zona.</p>
+          <div class="actions">
+            <button class="primary" id="apply" type="submit" data-en="Apply filters">Aplicar filtros</button>
+            <button id="reset-filters" type="button" data-en="Reset filters">Restablecer filtros</button>
+          </div>
+        </form>
+      </details>
+        <div id="investigation" class="investigation" hidden>
+          <div><strong data-en="Investigating interval">Intervalo en investigación</strong><p id="investigation-label"></p></div>
+          <button type="button" id="restore-investigation" data-en="Back to previous selection">Volver a la selección anterior</button>
+        </div>
+        <p id="previous-result" class="muted" hidden data-en="Showing the last confirmed result. Apply valid filters to update it.">Se muestra el último resultado confirmado. Aplica filtros válidos para actualizarlo.</p>
+        <div id="report"></div>
+      </section>
+      <dialog id="brief-dialog" aria-labelledby="brief-title">
+        <div class="brief-header">
+          <h2 id="brief-title" data-en="Shareable report">Informe compartible</h2>
+          <button id="brief-close" type="button" data-en="Close">Cerrar</button>
+        </div>
+        <p class="muted" data-en="Review what will be included. By default, only aggregate figures are exported.">Revisa qué vas a incluir. Por defecto solo se exportan cifras agregadas.</p>
+        <label class="brief-option"><input type="checkbox" id="brief-details"><span data-en="Include context: dates, service names and priority patterns">Incluir contexto: fechas, nombres de servicios y patrones prioritarios</span></label>
+        <p id="brief-warning" class="brief-warning" hidden data-en="Context may contain sensitive information, including identifiers. Review before sharing.">El contexto puede contener información sensible, incluidos identificadores. Revisa antes de compartir.</p>
+        <canvas id="brief-image" role="img" aria-label="Vista previa del informe en imagen" data-en-aria="Report image preview" hidden></canvas>
+        <details id="brief-textual" class="brief-textual" open>
+          <summary data-en="Read report as text">Ver informe como texto</summary>
+          <div id="brief-preview"></div>
+        </details>
+        <div class="actions brief-actions">
+          <button id="brief-png" type="button" class="primary" data-en="Download image">Descargar imagen</button>
+          <button id="brief-copy" type="button" data-en="Copy text">Copiar texto</button>
+          <button id="brief-download" type="button" data-en="Download HTML">Descargar HTML</button>
+          <small id="brief-status" aria-live="polite"></small>
+        </div>
+      </dialog>
+      <footer class="app-footer"><span>LogLens · Blood / WebAssembly</span><span data-en="Your files stay in your browser.">Tus archivos se quedan en tu navegador.</span><a href="https://github.com/AiranSchez/loglens" target="_blank" rel="noopener noreferrer">GitHub · MIT</a><a href="/loglens/legal/NOTICE.txt" data-en="Third-party licenses">Licencias de terceros</a></footer>
+    </main>
+  </body>
+</html>
