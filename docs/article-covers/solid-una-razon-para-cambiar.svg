@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#eee0cd"/>
+  <rect x="72" y="72" width="1456" height="756" fill="#f8f5ed" stroke="#17263c" stroke-width="3"/>
+  <rect x="176" y="243" width="456" height="414" rx="6" stroke="#17263c" stroke-width="5" fill="#efe7d9"/>
+  <g transform="translate(234 301)">
+    <rect width="340" height="85" rx="5" fill="#17263c"/>
+    <rect y="106" width="340" height="85" rx="5" fill="#ad4934"/>
+    <rect y="212" width="340" height="85" rx="5" fill="#527b65"/>
+    <g stroke="#f8f5ed" stroke-width="8" stroke-linecap="round"><path d="M28 42h270M28 148h210M28 254h245"/></g>
+  </g>
+  <path d="M702 450h112m-23-19 23 19-23 19" stroke="#17263c" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(884 181)">
+    <rect width="480" height="140" rx="5" fill="#17263c"/>
+    <g transform="translate(32 30)" stroke="#f8f5ed" stroke-width="5" fill="none"><rect width="80" height="80" rx="4"/><path d="M20 23h40M20 41h40M20 59h18"/></g>
+    <text x="147" y="85" font-family="sans-serif" font-size="32" fill="#f8f5ed">Calculate</text>
+    <rect y="199" width="480" height="140" rx="5" fill="#ad4934"/>
+    <g transform="translate(32 230)" fill="none" stroke="#fff9ef" stroke-width="5"><path d="M0 0h58l22 22v58H0zM58 0v22h22M17 40h46M17 58h37"/></g>
+    <text x="147" y="284" font-family="sans-serif" font-size="32" fill="#fff9ef">Format</text>
+    <rect y="398" width="480" height="140" rx="5" fill="#527b65"/>
+    <g transform="translate(32 435)" fill="none" stroke="#fff9ef" stroke-width="5" stroke-linejoin="round"><rect width="80" height="67" rx="4"/><path d="M0 5l40 31L80 5"/></g>
+    <text x="147" y="483" font-family="sans-serif" font-size="32" fill="#fff9ef">Deliver</text>
+  </g>
+</svg>

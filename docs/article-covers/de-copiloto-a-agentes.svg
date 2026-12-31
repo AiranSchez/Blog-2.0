@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#e8e3d8"/>
+  <rect x="72" y="72" width="1456" height="756" rx="1" fill="#f8f5ed" stroke="#17263c" stroke-width="3"/>
+  <g fill="none" stroke="#17263c" stroke-width="5">
+    <path d="M132 134H1468M132 766H1468"/>
+    <path d="M488 450H626M974 450H1112" stroke-dasharray="12 12"/>
+    <path d="M612 434l21 16-21 16M1098 434l21 16-21 16"/>
+  </g>
+  <g transform="translate(195 265)">
+    <rect x="0" y="0" width="287" height="370" rx="6" fill="#f3eee2" stroke="#17263c" stroke-width="5"/>
+    <path d="M40 70h205M40 104h142M40 218h160M40 254h205M40 290h112" stroke="#17263c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M40 153h150" stroke="#ac4935" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="236" cy="153" r="24" fill="#ac4935"/>
+  </g>
+  <g transform="translate(634 265)">
+    <rect width="332" height="370" rx="6" fill="#17263c"/>
+    <circle cx="34" cy="28" r="7" fill="#f8f5ed"/><circle cx="59" cy="28" r="7" fill="#f8f5ed"/><circle cx="84" cy="28" r="7" fill="#ac4935"/>
+    <path d="M78 128l-42 56 42 56M254 128l42 56-42 56" fill="none" stroke="#efa67e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M194 117l-55 140" fill="none" stroke="#f8f5ed" stroke-width="12" stroke-linecap="round"/>
+    <path d="M107 309h118" stroke="#edae84" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1118 265)">
+    <rect width="287" height="370" rx="6" fill="#f3eee2" stroke="#17263c" stroke-width="5"/>
+    <g stroke="#24634f" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M43 72l17 18 30-37M43 167l17 18 30-37M43 262l17 18 30-37"/>
+    </g>
+    <g stroke="#17263c" stroke-width="10" stroke-linecap="round"><path d="M117 73h125M117 102h100M117 168h117M117 197h78M117 263h125M117 292h96"/></g>
+  </g>
+  <g font-family="sans-serif" font-size="22" letter-spacing="4" fill="#17263c">
+    <text x="339" y="700" text-anchor="middle">PLAN</text><text x="800" y="700" text-anchor="middle">CODE</text><text x="1261" y="700" text-anchor="middle">VERIFY</text>
+  </g>
+</svg>

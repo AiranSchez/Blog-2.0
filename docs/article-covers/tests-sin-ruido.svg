@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#e1e8db"/>
+  <rect x="72" y="72" width="1456" height="756" fill="#f8f5ed" stroke="#17263c" stroke-width="3"/>
+  <g fill="#e2ddd3" stroke="#7f897f" stroke-width="2">
+    <rect x="173" y="222" width="520" height="456" rx="5"/>
+    <path d="M277 222v456M381 222v456M485 222v456M589 222v456M173 313h520M173 404h520M173 495h520M173 586h520"/>
+  </g>
+  <g fill="#879588">
+    <circle cx="226" cy="267" r="14"/><circle cx="330" cy="267" r="14"/><circle cx="434" cy="267" r="14"/><circle cx="538" cy="267" r="14"/><circle cx="642" cy="267" r="14"/>
+    <circle cx="330" cy="358" r="14"/><circle cx="434" cy="358" r="14"/><circle cx="538" cy="358" r="14"/><circle cx="642" cy="358" r="14"/>
+    <circle cx="330" cy="449" r="14"/><circle cx="434" cy="449" r="14"/><circle cx="538" cy="449" r="14"/><circle cx="642" cy="449" r="14"/>
+    <circle cx="330" cy="540" r="14"/><circle cx="434" cy="540" r="14"/><circle cx="538" cy="540" r="14"/><circle cx="642" cy="540" r="14"/>
+    <circle cx="226" cy="631" r="14"/><circle cx="330" cy="631" r="14"/><circle cx="434" cy="631" r="14"/><circle cx="538" cy="631" r="14"/><circle cx="642" cy="631" r="14"/>
+  </g>
+  <g fill="#22614c"><circle cx="226" cy="358" r="20"/><circle cx="226" cy="540" r="20"/></g>
+  <path d="M226 429l20 20m0-20-20 20" stroke="#ad4934" stroke-width="7" stroke-linecap="round"/>
+  <path d="M753 450h110m-24-20 24 20-24 20" stroke="#17263c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g stroke="#17263c" stroke-width="4" fill="#e5ecdf">
+    <rect x="935" y="268" width="438" height="364" rx="5"/>
+    <path d="M935 359h438M935 450h438M935 541h438M1154 268v364"/>
+  </g>
+  <g font-family="monospace" font-size="30" fill="#17263c">
+    <text x="1045" y="324" text-anchor="middle">ID</text><text x="1264" y="324" text-anchor="middle">ok?</text>
+    <text x="1045" y="415" text-anchor="middle">101</text><text x="1045" y="506" text-anchor="middle">102</text><text x="1045" y="597" text-anchor="middle">103</text>
+  </g>
+  <g fill="none" stroke="#22614c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1237 401l18 18 36-38M1237 583l18 18 36-38"/>
+  </g>
+  <path d="M1244 477l40 40m-40 0 40-40" stroke="#ad4934" stroke-width="7" stroke-linecap="round"/>
+</svg>

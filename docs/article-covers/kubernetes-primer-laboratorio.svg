@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#d9e3e9"/>
+  <rect x="72" y="72" width="1456" height="756" fill="#edf1ef" stroke="#17263c" stroke-width="3"/>
+  <rect x="160" y="170" width="1280" height="570" rx="18" fill="none" stroke="#17263c" stroke-width="4" stroke-dasharray="16 12"/>
+  <g font-family="sans-serif" font-size="24" letter-spacing="3" fill="#17263c"><text x="190" y="215">CLUSTER</text></g>
+  <g fill="none" stroke="#17263c" stroke-width="5" stroke-linejoin="round">
+    <path d="M800 345v50H435v72M800 395h365v72"/>
+    <path d="M435 570v72h365M1165 570v72H800v29" stroke="#ad4934" stroke-dasharray="12 10"/>
+  </g>
+  <rect x="595" y="245" width="410" height="100" rx="8" fill="#17263c"/>
+  <text x="800" y="305" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="28" fill="#f8f5ed">Deployment</text>
+  <g fill="#f8f5ed" stroke="#17263c" stroke-width="4">
+    <rect x="300" y="467" width="270" height="103" rx="14"/>
+    <rect x="1030" y="467" width="270" height="103" rx="14"/>
+  </g>
+  <g fill="#456c9a"><rect x="324" y="487" width="63" height="63" rx="8"/><rect x="1054" y="487" width="63" height="63" rx="8"/></g>
+  <g fill="#17263c" font-family="sans-serif" font-size="28"><text x="407" y="530">Pod 01</text><text x="1137" y="530">Pod 02</text></g>
+  <rect x="695" y="666" width="210" height="60" rx="8" fill="#ad4934"/>
+  <text fill="#fff8ee" x="800" y="705" text-anchor="middle" font-family="sans-serif" font-size="24">Service</text>
+</svg>
