@@ -32,12 +32,33 @@ for (const locale of ['en', 'es', 'ja']) {
     }
   });
 
-  test(`${locale} archive links only to canonical articles`, async ({ page }) => {
+  test(`${locale} archive links only to canonical articles`, async ({ page, request }) => {
     await page.goto(`/${locale}/blog/`);
     const links = (await page.locator('main a[href*="/blog/"]').evaluateAll(anchors =>
       anchors.map(a => a.getAttribute('href')).filter((href): href is string => typeof href === 'string' && /\/blog\/[^/]+\/$/.test(href)),
     )) as string[];
     expect(links.length).toBeGreaterThan(0);
-    for (const href of links) expect(legacy.some(route => route.newPath === href), String(href)).toBeTruthy();
+    for (const href of new Set(links)) {
+      expect(href).toMatch(new RegExp(`^/${locale}/blog/[^/]+/$`));
+      const response = await request.get(href, { maxRedirects: 0 });
+      expect(response.status(), href).toBe(200);
+      expect(await response.text(), href).toContain(`rel="canonical" href="https://airanschez.tech${href}"`);
+    }
+  });
+
+  test(`${locale} Ishinomaki article has translations and attributed photos`, async ({ page }) => {
+    const path = `/${locale}/blog/panda-line-ishinomaki/`;
+    await page.goto(path);
+    await expect(page.locator('h1.article-title')).not.toBeEmpty();
+    for (const lang of ['en', 'es', 'ja']) {
+      await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveAttribute('href', `https://airanschez.tech/${lang}/blog/panda-line-ishinomaki/`);
+    }
+    for (const name of ['ishinomaki-hiyoriyama', 'panda-bambu']) {
+      const image = page.locator(`img[src$="/${name}.webp"]`);
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
+    }
+    await expect(page.locator('.article-body a[href="https://creativecommons.org/licenses/by-sa/4.0/"]')).toBeVisible();
+    await expect(page.locator('.article-body a[href="https://creativecommons.org/licenses/by/2.0/"]')).toBeVisible();
   });
 }
