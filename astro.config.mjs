@@ -25,14 +25,18 @@ export default defineConfig({
   },
   redirects: Object.fromEntries(legacyRoutes.filter(route => route.oldPath !== route.newPath)
     .map(route => [route.oldPath, { status: 301, destination: route.newPath }])),
-  site: 'https://airanschez.tech', // Update with your actual domain
+  site: 'https://www.airanschez.com',
   integrations: [
     tailwind({
       applyBaseStyles: false, // We're using our own global.css
     }),
     mdx(), 
     sitemap({
-      filter: (url) => !legacyRoutes.some(route => route.oldPath !== route.newPath && decodeURI(new URL(url).pathname) === route.oldPath),
+      filter: (url) => {
+        const path = decodeURI(new URL(url).pathname);
+        return path !== '/' && !/^\/(en|es|ja)\/404\/?$/.test(path)
+          && !legacyRoutes.some(route => route.oldPath !== route.newPath && path === route.oldPath);
+      },
     }),
     react()
   ],

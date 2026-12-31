@@ -16,9 +16,9 @@ test('built articles retain all 51 comment identities and self-canonical URLs', 
     assert.ok(props, route.newPath);
     const decoded = props.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
     assert.equal(JSON.parse(decoded).articleSlug[1], route.commentKey, route.newPath);
-    assert.ok(html.includes(`rel="canonical" href="https://airanschez.tech${route.newPath}"`), route.newPath);
-    assert.ok(sitemap.includes(`<loc>https://airanschez.tech${route.newPath}</loc>`), route.newPath);
-    if (route.oldPath !== route.newPath) assert.ok(!sitemap.includes(`<loc>https://airanschez.tech${xmlEscape(route.oldPath)}</loc>`), route.oldPath);
+    assert.ok(html.includes(`rel="canonical" href="https://www.airanschez.com${route.newPath}"`), route.newPath);
+    assert.ok(sitemap.includes(`<loc>https://www.airanschez.com${route.newPath}</loc>`), route.newPath);
+    if (route.oldPath !== route.newPath) assert.ok(!sitemap.includes(`<loc>https://www.airanschez.com${xmlEscape(route.oldPath)}</loc>`), route.oldPath);
   }
 });
 
@@ -32,6 +32,33 @@ test('Vercel redirects cover encoded and decoded old paths with and without slas
     const exact = config.routes.find(r => r.status === 301 && r.headers?.Location === route.newPath)!;
     assert.ok(!new RegExp(exact.src!).test(route.newPath), 'No redirect loops');
     assert.ok(!new RegExp(exact.src!).test(route.oldPath + 'not-an-article'), 'No broad catch-all redirects');
+  }
+});
+
+test('public SEO metadata consistently uses the deployed domain', () => {
+  const origin = 'https://www.airanschez.com';
+  const root = '.vercel/output/static';
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
+  assert.ok(urls.length > 54);
+  assert.ok(!urls.some(url => url.pathname === '/' || /\/404\/?$/.test(url.pathname)));
+  for (const url of urls) {
+    assert.equal(url.origin, origin);
+    const html = readFileSync(`${root}${url.pathname}index.html`, 'utf8');
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), url.pathname);
+    assert.ok(html.includes(`property="og:url" content="${url}"`), url.pathname);
+    assert.ok(html.includes(`property="twitter:url" content="${url}"`), url.pathname);
+    assert.ok(!html.includes('airanschez.tech'), url.pathname);
+  }
+  const sitemapIndex = readFileSync(`${root}/sitemap-index.xml`, 'utf8');
+  assert.ok(sitemapIndex.includes(`${origin}/sitemap-0.xml`));
+  assert.ok(readFileSync(`${root}/robots.txt`, 'utf8').includes(`Sitemap: ${origin}/sitemap-index.xml`));
+  for (const lang of ['en', 'es', 'ja']) {
+    const feed = readFileSync(`${root}/${lang}/blog/feed.xml`, 'utf8');
+    assert.ok(feed.includes(`${origin}/${lang}/blog/panda-line-ishinomaki/`));
+    assert.ok(!feed.includes('airanschez.tech'));
+    const cv = JSON.parse(readFileSync(`${root}/cv/airan-sanchez-resume-${lang}.json`, 'utf8'));
+    assert.equal(cv.basics.url, origin);
+    assert.equal(cv.meta.canonical, `${origin}/${lang}/cv/`);
   }
 });
 

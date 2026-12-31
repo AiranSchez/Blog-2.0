@@ -79,7 +79,7 @@ def make_json_resume(lang: str, cv: dict[str, Any], experience: list[dict[str, A
             "name": cv["name"],
             "label": cv["headline"],
             "email": cv["email"],
-            "url": "https://www.airanschez.tech",
+            "url": "https://www.airanschez.com",
             "summary": cv["summary"],
             "location": {"region": cv["location"]},
             "profiles": [
@@ -120,7 +120,7 @@ def make_json_resume(lang: str, cv: dict[str, Any], experience: list[dict[str, A
             }
         ],
         "meta": {
-            "canonical": f"https://www.airanschez.tech/{lang}/cv/",
+            "canonical": f"https://www.airanschez.com/{lang}/cv/",
             "version": "v1.0.0",
             "lastModified": date.today().isoformat(),
         },
@@ -232,7 +232,7 @@ def generate_pdf(lang: str, cv: dict[str, Any], experience: list[dict[str, Any]]
         summary_p.drawOn(canvas, 21*mm, page_h-58*mm)
         contact_p = Paragraph(
             f'{esc(cv["location"])}<br/>{esc(cv["email"])}<br/>{contact_links}<br/>'
-            '<link href="https://www.airanschez.tech" color="#60a5fa">www.airanschez.tech</link>',
+            '<link href="https://www.airanschez.com" color="#60a5fa">www.airanschez.com</link>',
             s["contact"],
         )
         contact_p.wrapOn(canvas, 45*mm, 34*mm)

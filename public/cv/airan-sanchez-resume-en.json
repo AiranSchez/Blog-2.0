@@ -4,7 +4,7 @@
     "name": "Airán Sánchez",
     "label": "Software developer",
     "email": "airanschez0@gmail.com",
-    "url": "https://www.airanschez.tech",
+    "url": "https://www.airanschez.com",
     "summary": "Software developer experienced in data, web product, backend, infrastructure, and internal tools. I focus on turning complex problems into maintainable systems that teams can understand and evolve.",
     "location": {
       "region": "Canary Islands ↔ Spain ↔ Japan"
@@ -247,8 +247,8 @@
     }
   ],
   "meta": {
-    "canonical": "https://www.airanschez.tech/en/cv/",
+    "canonical": "https://www.airanschez.com/en/cv/",
     "version": "v1.0.0",
-    "lastModified": "2026-11-13"
+    "lastModified": "2026-12-31"
   }
 }

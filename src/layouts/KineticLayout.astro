@@ -106,15 +106,15 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
     <meta name="description" content={description} />
     <meta name="theme-color" content="#faf8f1" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
+    <meta property="og:image" content={new URL(image, canonicalURL)} />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.url)} />
+    <meta property="twitter:image" content={new URL(image, canonicalURL)} />
     <script is:inline>
       (function () {
         var stored = 'auto';

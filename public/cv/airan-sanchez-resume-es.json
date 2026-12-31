@@ -4,7 +4,7 @@
     "name": "Airán Sánchez",
     "label": "Desarrollador de software",
     "email": "airanschez0@gmail.com",
-    "url": "https://www.airanschez.tech",
+    "url": "https://www.airanschez.com",
     "summary": "Desarrollador de software con experiencia en datos, producto web, backend, infraestructura y herramientas internas. Me especializo en convertir problemas complejos en sistemas mantenibles que los equipos puedan entender y hacer evolucionar.",
     "location": {
       "region": "Canarias ↔ España ↔ Japón"
@@ -247,8 +247,8 @@
     }
   ],
   "meta": {
-    "canonical": "https://www.airanschez.tech/es/cv/",
+    "canonical": "https://www.airanschez.com/es/cv/",
     "version": "v1.0.0",
-    "lastModified": "2026-11-13"
+    "lastModified": "2026-12-31"
   }
 }

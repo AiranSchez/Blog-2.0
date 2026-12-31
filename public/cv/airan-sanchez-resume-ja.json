@@ -4,7 +4,7 @@
     "name": "Airán Sánchez",
     "label": "ソフトウェア開発者",
     "email": "airanschez0@gmail.com",
-    "url": "https://www.airanschez.tech",
+    "url": "https://www.airanschez.com",
     "summary": "データ、Webプロダクト、バックエンド、インフラ、社内ツールの経験を持つソフトウェア開発者です。複雑な課題を、チームが理解し、保守し、発展させられるシステムへ変えることを大切にしています。",
     "location": {
       "region": "カナリア諸島 ↔ スペイン ↔ 日本"
@@ -247,8 +247,8 @@
     }
   ],
   "meta": {
-    "canonical": "https://www.airanschez.tech/ja/cv/",
+    "canonical": "https://www.airanschez.com/ja/cv/",
     "version": "v1.0.0",
-    "lastModified": "2026-11-13"
+    "lastModified": "2026-12-31"
   }
 }

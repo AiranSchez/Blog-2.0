@@ -22,13 +22,13 @@ for (const locale of ['en', 'es', 'ja']) {
     });
     await page.goto(article.newPath);
     await expect.poll(() => requestedKey).toBe(article.commentKey);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://airanschez.tech${article.newPath}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.airanschez.com${article.newPath}`);
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
     for (const lang of ['en', 'es', 'ja']) {
       const link = page.locator(`.lang-switch--header a[hreflang="${lang}"]`);
       const href = await link.getAttribute('href');
       expect(legacy.some(route => route.newPath === href)).toBeTruthy();
-      await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveAttribute('href', `https://airanschez.tech${href}`);
+      await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveAttribute('href', `https://www.airanschez.com${href}`);
     }
   });
 
@@ -42,7 +42,7 @@ for (const locale of ['en', 'es', 'ja']) {
       expect(href).toMatch(new RegExp(`^/${locale}/blog/[^/]+/$`));
       const response = await request.get(href, { maxRedirects: 0 });
       expect(response.status(), href).toBe(200);
-      expect(await response.text(), href).toContain(`rel="canonical" href="https://airanschez.tech${href}"`);
+      expect(await response.text(), href).toContain(`rel="canonical" href="https://www.airanschez.com${href}"`);
     }
   });
 
@@ -51,7 +51,7 @@ for (const locale of ['en', 'es', 'ja']) {
     await page.goto(path);
     await expect(page.locator('h1.article-title')).not.toBeEmpty();
     for (const lang of ['en', 'es', 'ja']) {
-      await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveAttribute('href', `https://airanschez.tech/${lang}/blog/panda-line-ishinomaki/`);
+      await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveAttribute('href', `https://www.airanschez.com/${lang}/blog/panda-line-ishinomaki/`);
     }
     for (const name of ['ishinomaki-hiyoriyama', 'panda-bambu']) {
       const image = page.locator(`img[src$="/${name}.webp"]`);

@@ -30,7 +30,8 @@ const escapeXml = (value: string) =>
 export const GET: APIRoute = async ({ params, site }) => {
   const lang = params.locale as 'en' | 'es' | 'ja';
   const text = copy[lang];
-  const base = site ?? new URL('https://airanschez.tech');
+  if (!site) throw new Error('The canonical site URL is required to build the RSS feed.');
+  const base = site;
   const posts = (await getCollection('blog'))
     .filter((post) => !post.data.draft && articleLocale(post) === lang)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());

@@ -7,7 +7,7 @@ for (const locale of ['es', 'en', 'ja']) {
     expect(response.headers()['content-type']).toContain('application/rss+xml');
     const body = await response.text();
     expect(body).toContain('<rss version="2.0"');
-    expect(body).toContain(`https://airanschez.tech/${locale}/blog/`);
+    expect(body).toContain(`https://www.airanschez.com/${locale}/blog/`);
     expect(body.match(/<item>/g)?.length).toBeGreaterThan(5);
   });
 
