@@ -21,6 +21,7 @@ interface Props {
 const { title, description = 'Airán Sánchez · Software developer', lang = getLangFromUrl(Astro.url) as Locale, image = '/og-image.jpg', languagePaths, rssHref, jsonLd } = Astro.props;
 const t = useTranslations(lang);
 const pathWithoutLocale = Astro.url.pathname.replace(/^\/(en|es|ja)/, '') || '/';
+const year = new Date().getFullYear();
 const isHome = pathWithoutLocale === '/';
 const applications = projectIndexCopy[lang].applications;
 const contactHref = isHome ? '#contact' : `/${lang}/#contact`;
@@ -30,7 +31,7 @@ const copy = {
   es: {
     navBlog: 'Blog', navPodcast: 'Podcast', navCv: 'CV', navContact: 'Contacto',
     menu: 'Abrir menú', close: 'Cerrar menú', theme: 'Cambiar tema', nav: 'Navegación principal', drawerNav: 'Navegación móvil', language: 'Idioma',
-    location: 'Canarias ↔ España ↔ Japón', portfolio: 'Portafolio · 2026',
+    location: 'Canarias ↔ España ↔ Japón', portfolio: 'Portafolio',
     write: 'Escríbeme', top: 'Volver arriba',
     privacy: 'Privacidad', legal: 'Aviso legal', accessibility: 'Accesibilidad',
     themeAuto: 'Automático', themeLight: 'Claro', themeDark: 'Oscuro', themeContrast: 'Alto contraste',
@@ -39,7 +40,7 @@ const copy = {
   en: {
     navBlog: 'Blog', navPodcast: 'Podcast', navCv: 'CV', navContact: 'Contact',
     menu: 'Open menu', close: 'Close menu', theme: 'Switch theme', nav: 'Main navigation', drawerNav: 'Mobile navigation', language: 'Language',
-    location: 'Canary Islands ↔ Spain ↔ Japan', portfolio: 'Portfolio · 2026',
+    location: 'Canary Islands ↔ Spain ↔ Japan', portfolio: 'Portfolio',
     write: 'Write to me', top: 'Back to top',
     privacy: 'Privacy', legal: 'Legal notice', accessibility: 'Accessibility',
     themeAuto: 'System', themeLight: 'Light', themeDark: 'Dark', themeContrast: 'High contrast',
@@ -48,7 +49,7 @@ const copy = {
   ja: {
     navBlog: 'ブログ', navPodcast: 'ポッドキャスト', navCv: 'CV', navContact: 'お問い合わせ',
     menu: 'メニューを開く', close: 'メニューを閉じる', theme: 'テーマを切り替える', nav: 'メインナビゲーション', drawerNav: 'モバイルナビゲーション', language: '言語',
-    location: 'カナリア諸島 ↔ スペイン ↔ 日本', portfolio: 'ポートフォリオ · 2026',
+    location: 'カナリア諸島 ↔ スペイン ↔ 日本', portfolio: 'ポートフォリオ',
     write: 'メッセージを書く', top: '上へ戻る',
     privacy: 'プライバシー', legal: '法的情報', accessibility: 'アクセシビリティ',
     themeAuto: '自動', themeLight: 'ライト', themeDark: 'ダーク', themeContrast: 'ハイコントラスト',
@@ -66,17 +67,16 @@ const navItems = [
 
 const paletteItems = [
   { href: isHome ? '#perfil' : `/${lang}/#perfil`, label: lang === 'es' ? 'Perfil' : lang === 'ja' ? 'プロフィール' : 'Profile', keywords: 'perfil about inicio profile home' },
-  { href: isHome ? '#practica' : `/${lang}/#practica`, label: lang === 'es' ? 'Práctica' : lang === 'ja' ? '仕事の姿勢' : 'Practice', keywords: 'practica systems práctica practice' },
   { href: isHome ? '#sobre-mi' : `/${lang}/#sobre-mi`, label: lang === 'es' ? 'Sobre mí' : lang === 'ja' ? '自己紹介' : 'About', keywords: 'sobre mi about perfil profile bio' },
   { href: isHome ? '#work' : `/${lang}/#work`, label: applications, keywords: 'trabajo work aplicaciones apps loglens japonesapp' },
   { href: isHome ? '#escritura' : `/${lang}/#escritura`, label: copy.navBlog, keywords: 'blog escritura writing articulos articles' },
   { href: `/${lang}/podcast/`, label: copy.navPodcast, keywords: 'podcast techtulia episodios episodes' },
   { href: `/${lang}/cv/`, label: copy.navCv, keywords: 'cv curriculum experiencia experience stack' },
   { href: `/${lang}/projects/`, label: projectIndexCopy[lang].catalog, keywords: 'proyectos projects indice index' },
-  { href: isHome ? '#trayectoria' : `/${lang}/#trayectoria`, label: lang === 'es' ? 'Trayectoria' : lang === 'ja' ? '経歴' : 'Experience', keywords: 'trayectoria career experience' },
+  { href: isHome ? '#trayectoria' : `/${lang}/#trayectoria`, label: lang === 'es' ? 'Experiencia' : lang === 'ja' ? '経歴' : 'Experience', keywords: 'trayectoria career experience' },
   { href: isHome ? '#escucha' : `/${lang}/#escucha`, label: 'La Techtulia', keywords: 'escucha listen' },
-  { href: isHome ? '#testimonio' : `/${lang}/#testimonio`, label: lang === 'es' ? 'Testimonio' : lang === 'ja' ? '推薦' : 'Recommendation', keywords: 'testimonio recomendacion recommendation' },
-  { href: isHome ? '#actividad' : `/${lang}/#actividad`, label: lang === 'es' ? 'Actividad' : lang === 'ja' ? '活動' : 'Activity', keywords: 'actividad github activity' },
+  { href: isHome ? '#testimonio' : `/${lang}/#testimonio`, label: lang === 'es' ? 'Recomendación' : lang === 'ja' ? '推薦' : 'Recommendation', keywords: 'testimonio recomendacion recommendation' },
+  { href: `/${lang}/cv/#actividad`, label: lang === 'es' ? 'Actividad en GitHub' : lang === 'ja' ? 'GitHubでの活動' : 'Activity on GitHub', keywords: 'actividad github activity' },
   { href: contactHref, label: copy.navContact, keywords: 'contacto contact email escribir' },
 ];
 
@@ -203,10 +203,10 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
             <a href={`/${lang}/podcast/`}>{copy.navPodcast}</a>
             <a href={`/${lang}/projects/`}>{applications}</a>
           </div>
-          <a class="link" href={contactHref}>{copy.write}</a>
+          <a class="dos-link" href={contactHref}>{copy.write}</a>
         </div>
         <div class="footer__colophon">
-          <span>© 2026 Airán Sánchez</span>
+          <span>© {year} Airán Sánchez</span>
           <span>{copy.location}</span>
         </div>
         <div class="footer__legal">
@@ -257,7 +257,7 @@ const alternatePaths = languagePaths ?? { en: languageHref('en'), es: languageHr
             </div>
           </details>
           <span>{copy.location}</span>
-          <span>{copy.portfolio}</span>
+          <span>{copy.portfolio} · {year}</span>
         </div>
       </div>
     </dialog>

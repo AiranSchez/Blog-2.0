@@ -36,7 +36,7 @@ Isla de comentarios → HTTP → ruta API → caso de uso → CommentsRepository
 Isla de comentarios → cliente anónimo (client) → Supabase Realtime
 Ruta de traducción → adaptador LibreTranslate (server)
 Formulario de contacto → Web3Forms (navegador, envío público)
-Home Astro → server/github-activity → calendario público GitHub → snapshot normalizado
+CV Astro → server/github-activity → calendario público GitHub → snapshot normalizado
                                     ↘ captura local verificada si falla el proveedor
 ```
 

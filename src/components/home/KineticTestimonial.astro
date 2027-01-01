@@ -13,19 +13,18 @@ const copy = {
 ---
 
 {testimonials.length > 0 && (
-  <section class="scene testimonial-scene" id="testimonio" aria-labelledby="testimonial-title">
-    <h2 id="testimonial-title" class="scene__title">{copy.title}</h2>
+  <aside class="dos-recommendation" id="testimonio" aria-label={copy.title}>
     {testimonials.map((testimonial, index) => (
       <figure class="dos-quote" data-testimonial>
         <blockquote>“{testimonial.excerpt ?? testimonial.quote}”</blockquote>
         <figcaption>
           <div>
-            {testimonial.url ? <a href={testimonial.url} target="_blank" rel="noreferrer">{testimonial.author}</a> : testimonial.author}
+            {testimonial.url ? <a class="dos-link" href={testimonial.url} target="_blank" rel="noreferrer">{testimonial.author}</a> : testimonial.author}
             <p>{testimonial.role}</p>
             {testimonial.relationship && <p>{testimonial.relationship}</p>}
             {testimonial.originalLanguage && testimonial.originalLanguage !== lang && <small>{copy.translated}</small>}
           </div>
-          <button type="button" data-testimonial-open={`testimonial-${index}`}>{copy.full}</button>
+          <button class="dos-link" type="button" data-testimonial-open={`testimonial-${index}`}>{copy.full}</button>
         </figcaption>
       </figure>
     ))}
@@ -41,5 +40,5 @@ const copy = {
         </div>
       </dialog>
     ))}
-  </section>
+  </aside>
 )}

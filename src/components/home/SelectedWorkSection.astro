@@ -1,32 +1,35 @@
 ---
+import IndexLink from './IndexLink.astro';
 import { projectIndexCopy, publishedProjects, type PortfolioLocale } from '../../data/portfolio-content';
 
 interface Props { lang: PortfolioLocale }
 const { lang } = Astro.props;
 const applications = projectIndexCopy[lang];
+const copy = {
+  es: { title: 'Aplicaciones que he creado', all: 'Ver todas' },
+  en: { title: 'Apps I’ve built', all: 'View all' },
+  ja: { title: '開発したアプリ', all: 'すべて見る' },
+}[lang];
 const featured = publishedProjects(lang).slice(0, 2);
 ---
 
 <section class="dos-wrap dos-apps" id="work" aria-labelledby="work-title">
   <div class="dos-section-head">
-    <h2 id="work-title">{applications.applications}</h2>
-    <a href={`/${lang}/projects/`}>
-      {applications.catalog}
-      <svg aria-hidden="true" viewBox="0 0 46 28" width="46" height="28" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 14h41m-12-12 12 12-12 12" /></svg>
-    </a>
+    <h2 id="work-title">{copy.title}</h2>
+    <IndexLink href={`/${lang}/projects/`}>{copy.all}</IndexLink>
   </div>
   <div class="dos-apps__grid">
     {featured.map(({ title, cover, text, href, primaryHref }) => (
       <article>
         <img class="dos-cover" {...cover} alt="" />
         <div class="dos-apps__name">
-          <h3>{title}</h3>
+          <h3><a href={href}>{title}</a></h3>
           <p class="dos-status">{text.status}</p>
         </div>
         <p class="dos-apps__summary">{text.summary}</p>
         <div class="dos-actions">
-          <a href={primaryHref}>{text.primary}</a>
-          <a href={href}>{applications.detail}<span class="sr-only">: {title}</span></a>
+          <a class="btn" href={primaryHref}>{text.primary}</a>
+          <a class="dos-link" href={href}>{applications.detail}<span class="sr-only">: {title}</span></a>
         </div>
       </article>
     ))}

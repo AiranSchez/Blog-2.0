@@ -7,7 +7,7 @@ const headlines = {
   en: 'I’m from Tenerife. I code from Tokyo.',
   ja: 'テネリフェ島出身。東京でコードを書いています。',
 };
-const sections = ['perfil', 'work', 'escritura', 'escucha', 'sobre-mi', 'trayectoria', 'testimonio', 'actividad', 'contact'];
+const sections = ['perfil', 'work', 'escritura', 'escucha', 'sobre-mi', 'trayectoria', 'contact'];
 
 for (const locale of locales) {
   test(`${locale} puts applications, articles and podcast before the supporting sections`, async ({ page }) => {
@@ -15,10 +15,11 @@ for (const locale of locales) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(headlines[locale]);
     await expect(page.locator('.header .wordmark')).toHaveText('Airán Sánchez');
     expect(await page.locator('main section[id]').evaluateAll(elements => elements.map(element => element.id))).toEqual(sections);
-    for (const id of [...sections, 'practica']) {
+    for (const id of [...sections, 'practica', 'testimonio']) {
       await expect(page.locator(`main #${id}`)).toBeVisible();
-      await expect(page.locator(`main nav a[href="#${id}"]`)).toBeVisible();
     }
+    await expect(page.locator('#perfil a[href="#contact"]')).toBeVisible();
+    await expect(page.locator(`#perfil a[href="/${locale}/cv/"]`)).toBeVisible();
     await expect(page.locator(`footer a[href="/${locale}/podcast/"]`)).toBeVisible();
     await expect(page.locator(`footer a[href="/${locale}/blog/"]`)).toBeVisible();
   });
@@ -30,7 +31,9 @@ for (const locale of locales) {
     await expect(articles.first()).not.toBeEmpty();
     await expect(page.locator('#escucha h2')).toHaveText('La Techtulia');
     await expect(page.locator('#escucha a[data-episode]')).toHaveAttribute('href', /^https:\/\/www.ivoox.com\//);
-    await expect(page.locator('.career li')).toHaveCount(6);
+    await expect(page.locator('.career li')).toHaveCount(3);
+    await expect(page.locator(`#trayectoria a[href="/${locale}/cv/#experiencia"]`)).toContainText('6');
+    await expect(page.locator('#escucha time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
     await expect(page.locator('.career time').first()).not.toBeEmpty();
     await expect(page.locator('[data-testimonial]')).toHaveCount(1);
     await expect(page.locator('main')).not.toContainText('Añade una recomendación');
@@ -43,7 +46,8 @@ test('home shows two original covers with distinct product and case actions, wit
   await expect(cards.getByRole('heading')).toHaveText(['LogLens', 'JaponesApp']);
   for (const slug of ['loglens', 'japonesapp']) {
     const card = cards.filter({ has: page.locator(`img[src="/dos-orillas/${slug}.png"]`) });
-    await expect(card.getByRole('link')).toHaveCount(2);
+    await expect(card.getByRole('link')).toHaveCount(3);
+    await expect(card.getByRole('heading').getByRole('link')).toHaveAttribute('href', `/es/projects/${slug}/`);
     await expect(card.getByRole('link', { name: /Cómo la hice/ })).toHaveAttribute('href', `/es/projects/${slug}/`);
   }
   await expect(cards.getByRole('link', { name: 'Abrir LogLens' })).toHaveAttribute('href', '/loglens/?lang=es');
@@ -51,16 +55,17 @@ test('home shows two original covers with distinct product and case actions, wit
   await expect(page.locator('#work video')).toHaveCount(0);
 });
 
-test('earlier roles expand in place without moving the CV shortcut', async ({ page }) => {
+test('roles with a description expand in place without moving the CV shortcut', async ({ page }) => {
   await page.goto('/es/');
-  const roles = page.locator('#trayectoria details');
-  await expect(roles).toHaveCount(6);
-  await expect(roles.first().locator('.career__tech')).toBeVisible();
-  const earlier = roles.nth(1);
-  await expect(earlier.locator('.career__tech')).toBeHidden();
-  await earlier.locator('summary').press('Enter');
-  await expect(earlier.locator('.career__tech')).toBeVisible();
-  await expect(page.locator('#trayectoria a[href="/es/cv/"]')).toBeVisible();
+  const roles = page.locator('#trayectoria .career li');
+  await expect(roles.locator('.career__tech')).toHaveCount(3);
+  for (const tech of await roles.locator('.career__tech').all()) await expect(tech).toBeVisible();
+  for (const toggle of await roles.locator('details').all()) await expect(toggle.locator('.career__context')).not.toBeEmpty();
+  const described = roles.locator('details').first();
+  await expect(described.locator('.career__context')).toBeHidden();
+  await described.locator('summary').press('Enter');
+  await expect(described.locator('.career__context')).toBeVisible();
+  await expect(page.locator('#trayectoria a[href="/es/cv/#experiencia"]')).toBeVisible();
 });
 
 test('the home episode opens its real player only on request', async ({ page }) => {

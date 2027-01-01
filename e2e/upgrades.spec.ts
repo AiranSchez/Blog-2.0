@@ -49,13 +49,11 @@ test('command palette filters destinations and keeps keyboard access', async ({ 
   await expect(palette).toBeHidden();
 });
 
-test('home exposes capabilities, activity and about without inventing data', async ({ page }) => {
+test('home keeps a short profile and leaves capabilities and activity to the CV', async ({ page }) => {
   await page.goto('/es/');
   await expect(page.locator('#sobre-mi')).toBeVisible();
-  await expect(page.locator('#sobre-mi .dos-profile-interests li')).toHaveCount(9);
   await expect(page.locator('#sobre-mi aside')).toBeVisible();
-  await expect(page.locator('.capability-list li')).toHaveCount(5);
-  await expect(page.locator('.activity-chart svg')).toBeVisible();
+  await expect(page.locator('#actividad')).toHaveCount(0);
   await expect(page.locator('.dos-profile-languages li')).toHaveCount(3);
 });
 
@@ -66,6 +64,40 @@ test('CV includes capabilities and language sections linked from the index', asy
   await expect(page.locator('#capacidades .skills li')).toHaveCount(5);
   await expect(page.locator('#idiomas .language-list li')).toHaveCount(3);
   await expect(page.locator('#idiomas')).toContainText('N4 certificado');
+});
+
+for (const locale of ['es', 'en', 'ja']) {
+  test(`${locale} CV shows GitHub activity at a readable size from the first week of the year`, async ({ page }) => {
+    await page.goto(`/${locale}/cv/`);
+    await expect(page.locator('.dos-cv__index a[href="#actividad"]')).toBeVisible();
+    await expect(page.locator('#actividad .activity-chart svg')).toBeVisible();
+    const calendar = page.locator('#actividad .activity-calendar');
+    const sizes = () => calendar.locator('.activity-cell').evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().width));
+    expect(Math.max(...await sizes())).toBeLessThanOrEqual(20);
+    // One week of data is the January case; a complete year must keep the same bounds.
+    for (const count of [7, 371]) {
+      await calendar.evaluate((element, total) => {
+        element.replaceChildren(...Array.from({ length: total }, () => {
+          const cell = document.createElement('span');
+          cell.className = 'activity-cell activity-cell--l2';
+          return cell;
+        }));
+      }, count);
+      const widths = await sizes();
+      expect(Math.max(...widths), `${count} days`).toBeLessThanOrEqual(20);
+      expect(Math.min(...widths), `${count} days`).toBeGreaterThanOrEqual(11);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+    }
+  });
+}
+
+test('the palette reaches GitHub activity on the CV', async ({ page }) => {
+  await page.goto('/es/');
+  await page.keyboard.press('Control+k');
+  await page.locator('[data-palette-input]').fill('github');
+  await page.locator('[data-palette-link]:visible').click();
+  await expect(page).toHaveURL(/\/es\/cv\/#actividad$/);
+  await expect(page.locator('#actividad')).toBeInViewport();
 });
 
 test('blog shows reading time, categories and related posts', async ({ page }) => {
@@ -94,6 +126,7 @@ test('a topic on an article opens the filtered index and can be removed', async 
 
 test('the blog index turns pages without losing the chronological list', async ({ page }) => {
   await page.goto('/es/blog/');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   const initialTitle = await page.locator('.article-lead h2').textContent();
   const pagination = page.getByRole('navigation', { name: 'Paginación' });
   await pagination.getByRole('button', { name: 'Siguiente' }).click();

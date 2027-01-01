@@ -3103,10 +3103,9 @@ html.light .icon-moon {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, auto);
-  grid-auto-columns: minmax(0, 1fr);
+  /* Bounded tracks: early in the year a few weeks must not stretch across the page. */
+  grid-auto-columns: minmax(0.7rem, 1.1rem);
   gap: 0.28rem;
-  width: 100%;
-  min-width: 48rem;
 }
 
 .activity-cell {
@@ -3137,6 +3136,10 @@ html.light .icon-moon {
   border-color: var(--signal);
 }
 
+.activity-cell--future {
+  background: transparent;
+}
+
 .activity-cell--blank {
   border-color: transparent;
   background: transparent;
@@ -3165,10 +3168,6 @@ html.light .icon-moon {
 @media (max-width: 56rem) {
   .activity-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .activity-calendar {
-    min-width: 44rem;
   }
 }
 

@@ -1,0 +1,7 @@
+---
+// The arrow marks links that open a complete index: catalogue, blog, podcast or CV.
+interface Props { href: string }
+const { href } = Astro.props;
+---
+
+<a class="dos-link dos-link--index" href={href}><span><slot /></span><svg aria-hidden="true" viewBox="0 0 46 28" width="46" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 14h41m-12-12 12 12-12 12" /></svg></a>

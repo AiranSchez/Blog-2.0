@@ -1,6 +1,8 @@
 ---
 import KineticLayout from '../../layouts/KineticLayout.astro';
 import { getLangFromUrl } from '../../services/i18n';
+import KineticActivity from '../../components/home/KineticActivity.astro';
+import { getGithubActivity } from '../../server/github-activity';
 import { languagesByLocale } from '../../data/languages';
 
 import experiencesEn from '../../data/experience/experiences-en.json';
@@ -19,6 +21,7 @@ const lang = getLangFromUrl(Astro.url) as 'en' | 'es' | 'ja';
 const cv = { en: cvEn, es: cvEs, ja: cvJa }[lang];
 const experiences = [...{ en: experiencesEn, es: experiencesEs, ja: experiencesJa }[lang]].sort((a, b) => b.startDate.localeCompare(a.startDate));
 const languages = languagesByLocale[lang];
+const activity = await getGithubActivity();
 
 const copy = {
   es: { email: 'Correo', experience: 'Experiencia', skills: 'Capacidades', languages: 'Idiomas', education: 'Formación', talk: 'Charla', contact: 'Contacto', downloadPdf: 'Descargar PDF', downloadJson: 'Descargar JSON', present: 'Actualidad', index: 'Índice', youtube: 'Ver en YouTube' },
@@ -75,6 +78,7 @@ const formatDuration = (total: number) => {
         <a href="#formacion">{copy.education}</a>
         <a href="#idiomas">{copy.languages}</a>
         <a href="#charla">{copy.talk}</a>
+        <a href="#actividad">GitHub</a>
         <a href="#contacto-cv">{copy.contact}</a>
       </nav>
 
@@ -135,6 +139,8 @@ const formatDuration = (total: number) => {
             <a href={cv.talk.url} target="_blank" rel="noreferrer">{copy.youtube}</a>
           </div>
         </section>
+
+        <KineticActivity lang={lang} snapshot={activity.snapshot} status={activity.status} />
 
         <section class="dos-cv__section" id="contacto-cv" aria-labelledby="contacto-cv-title">
           <h2 id="contacto-cv-title">{copy.contact}</h2>

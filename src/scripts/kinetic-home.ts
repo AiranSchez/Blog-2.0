@@ -15,21 +15,6 @@ $$<HTMLDialogElement>('.testimonial-modal').forEach((dialog) => {
   });
 });
 
-/* Copy the profile snippet */
-const profileCopy = $<HTMLButtonElement>('[data-profile-copy]');
-profileCopy?.addEventListener('click', async () => {
-  const value = profileCopy.dataset.profileCopy || '';
-  try {
-    await navigator.clipboard.writeText(value);
-    profileCopy.textContent = profileCopy.dataset.profileCopied || 'Copied';
-    window.setTimeout(() => {
-      profileCopy.textContent = profileCopy.dataset.profileLabel || 'Copy';
-    }, 2000);
-  } catch {
-    profileCopy.textContent = profileCopy.dataset.profileLabel || 'Copy';
-  }
-});
-
 /* Case gallery lightbox */
 const lightbox = $<HTMLDialogElement>('[data-lightbox]');
 const lightboxImage = lightbox ? $<HTMLImageElement>('[data-lightbox-image]', lightbox) : null;

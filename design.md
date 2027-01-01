@@ -19,8 +19,10 @@ producto. El avatar es el retrato real de la referencia, no una ilustración del
 - Papel cálido y tinta marina para mantener continuidad con el recorte de la
   ilustración. El cobalto (menta en modo oscuro) destaca Tokio, los enlaces de
   acción y el foco. Reglas finas separan bloques; no se añaden sombras, filtros
-  ni insignias decorativas. El catálogo recibe la flecha grande porque abre el
-  índice completo, no como decoración repetida.
+  ni insignias decorativas.
+- **Señales de clic en portada**: botón relleno para la acción principal,
+  subrayado para los enlaces y flecha solo para abrir un índice completo
+  (catálogo, blog, podcast o CV). Un texto sin enlace no imita esos estilos.
 
 | Rol | Claro | Oscuro |
 |---|---|---|
@@ -39,8 +41,9 @@ sistema; la preferencia se aplica antes de pintar el documento.
 
 - **Portada**: identidad entre Tenerife y Tokio → LogLens y JaponesApp →
   cuaderno con una lectura destacada y dos recientes → bloque de La Techtulia
-  con portada original → índice de anclas → perfil, trayectoria desplegable,
-  recomendación, actividad y contacto. La práctica queda en `#practica`.
+  con portada original → perfil breve con idiomas → tres puestos recientes junto
+  a la recomendación → contacto. La apertura ofrece contacto y CV. El resto de
+  puestos, las capacidades y la actividad de GitHub viven en el CV.
   El arranque y las aplicaciones siguen la referencia inicial; el resto no
   conserva la composición cinética anterior.
 - **Catálogo**: una fila por aplicación publicada, con portada, resumen, estado,
@@ -56,8 +59,8 @@ sistema; la preferencia se aplica antes de pintar el documento.
 - **Podcast**: una portada y el episodio más reciente, seguidos de un archivo
   cronológico agrupado por año. El reproductor se abre a petición; el enlace
   también lleva a iVoox si JavaScript no está disponible.
-- **CV**: expediente compacto con descargas a mano, índice de secciones y
-  experiencia en orden cronológico inverso. No se alteran PDF ni JSON.
+- **CV**: expediente compacto con descargas a mano, índice de secciones,
+  experiencia en orden cronológico inverso y actividad pública de GitHub. No se alteran PDF ni JSON.
 
 - **Cabecera y pie**: retrato, nombre, navegación y herramientas; el pie conserva
   contacto, redes, legales y RSS. Drawer móvil, selector de idioma en la misma ruta

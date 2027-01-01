@@ -6,17 +6,19 @@ interface MonthPoint {
 
 interface Props {
   data: MonthPoint[];
+  months: string[];
   ariaLabel: string;
   valueLabel: string;
 }
 
-const { data, ariaLabel, valueLabel } = Astro.props;
+const { data, months, ariaLabel, valueLabel } = Astro.props;
 ---
 
 <div
   class="activity-chart"
   data-activity-chart
   data-points={JSON.stringify(data)}
+  data-months={JSON.stringify(months)}
   data-aria-label={ariaLabel}
   data-value-label={valueLabel}
 ></div>
@@ -30,6 +32,7 @@ const { data, ariaLabel, valueLabel } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-activity-chart]').forEach((node) => {
     const points = JSON.parse(node.dataset.points || '[]') as Array<{ label: string; count: number }>;
     if (!points.length) return;
+    const months = JSON.parse(node.dataset.months || '[]') as string[];
 
     const definition = defineChart({
       marks: [
@@ -42,7 +45,7 @@ const { data, ariaLabel, valueLabel } = Astro.props;
       ],
       scales: {
         x: {
-          scale: () => scaleBand<string>().paddingInner(0.24).paddingOuter(0.12),
+          scale: scaleBand<string>().domain(months).paddingInner(0.24).paddingOuter(0.12),
         },
         y: {
           scale: scaleLinear,
