@@ -6,17 +6,17 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Cuaderno de estudio de japonés con repetición espaciada.">
   <title>JaponesApp</title>
-  <link rel="stylesheet" href="/japonesapp/atlas-d23e88127ed44d90.css" integrity="sha384-U9thNW8/a7rMT6yDOYp+uDJgVsP0ivhqu41gXx0zzSCkP2enWR/NpbHtBhDTclQw"/>
+  <link rel="stylesheet" href="/japonesapp/atlas-3935af2e46e47abe.css" integrity="sha384-oMp5BP/39duCFcCTvsP7m5IxA4Vb0gX3QzyBYeaZlLUhJ+56zEGmer2K7RDox696"/>
   
 <script type="module">
-import init, * as bindings from '/japonesapp/japonesapp-web-ffd1ba63b020f2bb.js';
+import init, * as bindings from '/japonesapp/japonesapp-web-9569bd7a66c2f1e4.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/japonesapp/japonesapp-web-5864655f89bdc83c_bg.wasm' });
+    wasm = await init({ module_or_path: '/japonesapp/japonesapp-web-7602494b9431b11b_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -26,6 +26,6 @@ try {
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-<link rel="modulepreload" href="/japonesapp/japonesapp-web-ffd1ba63b020f2bb.js" crossorigin="anonymous" integrity="sha384-kbiQkP3wf+nLp2Cf0uxTHGyoBlf7qR9hy1GnqCRyF55Btf/ud4Ldn237lGcRFkv5"><link rel="preload" href="/japonesapp/japonesapp-web-5864655f89bdc83c_bg.wasm" crossorigin="anonymous" integrity="sha384-VDRJbYIJ6LDDdJeOdgylHX/QOK/WLjAeb9Q5HMaXA2z9q5mcscY/3lQKsLEJxB0R" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/japonesapp/japonesapp-web-9569bd7a66c2f1e4.js" crossorigin="anonymous" integrity="sha384-npV7rYqT6kGpeWmzrjGMWDU7htH0J4ew+xcJkw7R64JkQ0dT/TVIS8xTjEzza+xL"><link rel="preload" href="/japonesapp/japonesapp-web-7602494b9431b11b_bg.wasm" crossorigin="anonymous" integrity="sha384-ZM4bBZXHWqGbo7F/bZMiQeitesPDLliMpTp991dIX0OhSZ60DWWlC46TJ4QQb7U7" as="fetch" type="application/wasm"></head>
 <body><noscript>Activa JavaScript y WebAssembly para abrir JaponesApp.</noscript></body>
 </html>

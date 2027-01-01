@@ -164,7 +164,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .panel.fault { border: 2px solid var(--bad); max-width: 44rem; }
 
 /* Native radios. A correction always carries a sign and words. */
-.choices, .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+/* Rows of type min-content: with auto, WebKit keeps the height of the old width. */
+.choices, .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: min-content; gap: .5rem; }
 .choices.single { grid-template-columns: minmax(0, 1fr); }
 .choice, .option { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border: 1.5px solid var(--control); border-radius: 8px; background: var(--sheet); font-size: 1.1875rem; overflow-wrap: anywhere; cursor: pointer; transition: background-color .12s, color .12s; }
 .choice input, .option input { appearance: none; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 2px solid currentColor; border-radius: 50%; outline: 0; color: inherit; }
@@ -264,7 +265,8 @@ dialog h2 + p { margin-top: .5rem; }
 .mountain { flex: 0 0 auto; height: 300px; margin-top: auto; background: var(--fuji) 74% 100%/auto 100% no-repeat; filter: var(--dim); -webkit-mask: linear-gradient(transparent, #000 24%); mask: linear-gradient(transparent, #000 24%); }
 @media (max-height: 44em) { .mountain { display: none; } }
 .gap { display: grid; position: relative; min-width: 0; }
-/* Not on .gap: WebKit then keeps the wide layout after the window gets narrow. */
+/* Not on .gap: WebKit then keeps the wide layout after the window gets narrow. The rest of that
+   fault is dealt with in shell.rs, `follow_width`. */
 .room { container: gap/inline-size; display: grid; min-width: 0; }
 main { display: flex; position: relative; flex-direction: column; min-width: 0; padding: 1.5rem 3rem 2rem; }
 main > *, .home > *, .dex-top > * { position: relative; }
@@ -403,7 +405,8 @@ th:first-child { padding-left: 0; text-align: left; }
 thead th, tfoot * { font-weight: 600; }
 
 .album-box { padding-top: 1rem; border-top: 2px solid var(--ink); }
-.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+/* The rows, as in .choices. */
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); grid-auto-rows: min-content; gap: 1rem; margin-top: 1rem; }
 .album > li { display: grid; min-height: 9.5rem; }
 .album-box .chip-rows { display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
 .album-box > section { margin-top: 1.75rem; }
@@ -774,7 +777,11 @@ main.outcome { display: grid; grid-template-columns: auto minmax(0, 27rem); alig
   .table .plate:is(.l3, .l4) { --size: 4rem; }
   .table .plate.l7 { --size: 2.25rem; }
   .table .plate.l9 { --size: 1.75rem; }
-  .table .choices:not(.single) { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 8.5rem), 50% - .25rem), 1fr)); }
+  /* --least leaves room for an eleven letter word such as «Desconocido»; kana need less. */
+  .table .choices { --least: 10rem; }
+  .table .choices:has(:lang(ja)) { --least: 8.5rem; }
+  .table .choices:not(.single) { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, var(--least)), 50% - .25rem), 1fr)); }
+  .table .choice { gap: .5rem; padding-inline: .5rem; }
   .reply { display: flex; flex-direction: column; }
   .reply h1, .writes, .asks { margin-bottom: .75rem; font-size: 1.375rem; }
   .foot, .corrected .foot { margin-top: auto; padding-top: 1rem; }
@@ -825,7 +832,7 @@ main.outcome { display: grid; grid-template-columns: auto minmax(0, 27rem); alig
   .standing { width: 68%; }
   .dex-scene { display: none; }
   .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .table .choices:not(.single) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+  .table .choices:not(.single) { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--least)), 1fr)); }
   .ratings { grid-template-columns: minmax(0, 1fr); }
   .bet-objects, .bet-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hand { gap: .25rem; }
