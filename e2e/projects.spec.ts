@@ -48,6 +48,8 @@ for (const locale of locales) {
     await expect(page.locator('[data-kanji-challenge], #experiment')).toHaveCount(0);
     await expect(page.locator('main')).not.toContainText(/miniquiz|browser experiment|ウェブ実験/);
     await expect(page.locator('main a[href="#recording"]')).toBeVisible();
+    await page.locator('main a[href="/japonesapp/"]').click();
+    await expect(page.locator('#home-title')).toBeVisible();
   });
 }
 
@@ -110,10 +112,10 @@ for (const width of [320, 375, 414, 768, 1280, 1536]) {
   });
 }
 
-test('the home video link opens the recording anchor without autoplay', async ({ page }) => {
+test('the case video link opens the recording anchor without autoplay', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/es/');
-  await page.locator('#work').getByRole('link', { name: 'Ver vídeo' }).click();
+  await page.goto('/es/projects/japonesapp/');
+  await page.getByRole('link', { name: 'Ver vídeo' }).click();
   await expect(page).toHaveURL('/es/projects/japonesapp/#recording');
   await expect(page.locator('#recording video')).toBeInViewport();
   expect(await page.locator('#recording video').evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);

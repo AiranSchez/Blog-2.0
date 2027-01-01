@@ -43,7 +43,8 @@ const jsonLd = {
         <p class="dos-status">{text.status}</p>
         <p class="dos-lede">{text.summary}</p>
         <div class="dos-actions">
-          <a class="btn" href={proof.kind === 'video' ? '#recording' : project.primaryHref}>{text.primary}</a>
+          <a class="btn" href={project.primaryHref}>{text.primary}</a>
+          {proof.kind === 'video' && text.recording && <a href="#recording">{text.recording}</a>}
           {project.sourceHref && text.source && <a href={project.sourceHref}>{text.source}</a>}
         </div>
 

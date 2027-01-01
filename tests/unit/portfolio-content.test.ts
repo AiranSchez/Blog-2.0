@@ -16,12 +16,12 @@ for (const locale of ['en', 'es', 'ja'] as const) {
     ]);
   });
 
-  test(`${locale} project actions lead to the local app and real recording`, () => {
+  test(`${locale} project actions lead to the local apps, and JaponesApp keeps its recording`, () => {
     const projects = publishedProjects(locale);
     const loglens = projects.find((project) => project.slug === 'loglens')!;
     const japonesapp = projects.find((project) => project.slug === 'japonesapp')!;
     assert.equal(loglens.primaryHref, `/loglens/?lang=${locale}`);
-    assert.equal(japonesapp.primaryHref, `/${locale}/projects/japonesapp/#recording`);
+    assert.equal(japonesapp.primaryHref, '/japonesapp/');
     assert.equal(japonesapp.proof.kind === 'video' && japonesapp.proof.src, '/kinetic/project-showcase.mp4');
   });
 }

@@ -183,6 +183,7 @@ interface ProjectCopy {
   decisions: { title: string; text: string }[];
   limits: string;
   primary: string;
+  recording?: string;
   proofLabel: string;
   proofCaption: string;
   galleryLabels?: string[];
@@ -272,7 +273,7 @@ const projects: PublishedProject[] = [
     published: true,
     cover: cover('japonesapp'),
     technologies: japonesAppTechnologies,
-    primaryHref: (locale) => `/${locale}/projects/japonesapp/#recording`,
+    primaryHref: () => '/japonesapp/',
     proof: {
       kind: 'video',
       src: japonesAppMedia.video,
@@ -280,9 +281,9 @@ const projects: PublishedProject[] = [
       width: japonesAppMedia.width,
       height: japonesAppMedia.height,
       gallery: [
-        { src: '/kinetic/rail-modes.png', width: 604, height: 360 },
-        { src: '/kinetic/rail-kanji.png', width: 604, height: 336 },
-        { src: '/kinetic/rail-status.png', width: 604, height: 336 },
+        { src: '/kinetic/rail-modes.png', width: 1280, height: 800 },
+        { src: '/kinetic/rail-kanji.png', width: 1280, height: 800 },
+        { src: '/kinetic/rail-status.png', width: 1280, height: 800 },
       ],
     },
     copy: japonesAppCopy,

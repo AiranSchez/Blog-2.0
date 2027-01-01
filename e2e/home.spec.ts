@@ -47,7 +47,7 @@ test('home shows two original covers with distinct product and case actions, wit
     await expect(card.getByRole('link', { name: /Cómo la hice/ })).toHaveAttribute('href', `/es/projects/${slug}/`);
   }
   await expect(cards.getByRole('link', { name: 'Abrir LogLens' })).toHaveAttribute('href', '/loglens/?lang=es');
-  await expect(cards.getByRole('link', { name: 'Ver vídeo' })).toHaveAttribute('href', '/es/projects/japonesapp/#recording');
+  await expect(cards.getByRole('link', { name: 'Abrir JaponesApp' })).toHaveAttribute('href', '/japonesapp/');
   await expect(page.locator('#work video')).toHaveCount(0);
 });
 

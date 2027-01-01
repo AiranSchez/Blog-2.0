@@ -206,7 +206,7 @@ html { scroll-padding-top: 1.25rem; }
 .dos-catalogue > .dos-lede { margin: .75rem 0 clamp(1.5rem, 3vw, 3rem); color: var(--muted); }
 .dos-catalogue__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(9rem, 11%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(10.5rem, 15%);
   gap: var(--dos-gap);
   align-items: center;
   padding-block: clamp(1.25rem, 2.6vw, 2.75rem);

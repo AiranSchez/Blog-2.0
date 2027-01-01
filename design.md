@@ -83,8 +83,8 @@ locales en `public/dos-orillas/`, y las pruebas reales de JaponesApp se mantiene
 en `public/kinetic/`.
 
 Blog, comentarios, podcast, CV, legal, RSS, 404 y redirecciones conservan sus
-rutas, contenido y proveedores. La aplicación publicada en `/loglens/` no
-forma parte del rediseño de la ficha.
+rutas, contenido y proveedores. Las aplicaciones publicadas en `/loglens/` y `/japonesapp/` no
+forman parte del rediseño de la ficha.
 
 ## Historia
 
