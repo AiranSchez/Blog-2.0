@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Cuaderno de estudio de japonés con repetición espaciada.">
+  <title>JaponesApp</title>
+  <link rel="stylesheet" href="/japonesapp/atlas-d23e88127ed44d90.css" integrity="sha384-U9thNW8/a7rMT6yDOYp+uDJgVsP0ivhqu41gXx0zzSCkP2enWR/NpbHtBhDTclQw"/>
+  
+<script type="module">
+import init, * as bindings from '/japonesapp/japonesapp-web-ffd1ba63b020f2bb.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/japonesapp/japonesapp-web-5864655f89bdc83c_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/japonesapp/japonesapp-web-ffd1ba63b020f2bb.js" crossorigin="anonymous" integrity="sha384-kbiQkP3wf+nLp2Cf0uxTHGyoBlf7qR9hy1GnqCRyF55Btf/ud4Ldn237lGcRFkv5"><link rel="preload" href="/japonesapp/japonesapp-web-5864655f89bdc83c_bg.wasm" crossorigin="anonymous" integrity="sha384-VDRJbYIJ6LDDdJeOdgylHX/QOK/WLjAeb9Q5HMaXA2z9q5mcscY/3lQKsLEJxB0R" as="fetch" type="application/wasm"></head>
+<body><noscript>Activa JavaScript y WebAssembly para abrir JaponesApp.</noscript></body>
+</html>

@@ -1,0 +1,26 @@
+JaponesApp · Atlas Hanafuda · versión en pruebas
+
+El diccionario completo de esta muestra (2.964 palabras y 640 kanji, con sus
+significados en inglés) está adaptado de JMdict y KANJIDIC2 de James William
+Breen y colaboradores, Electronic Dictionary Research and Development Group.
+Licencia de la adaptación de datos: CC BY-SA 4.0.
+https://www.edrdg.org/edrdg/licence.html
+https://creativecommons.org/licenses/by-sa/4.0/
+Conversión de JMdict: jmdict-simplified (scriptin).
+https://github.com/scriptin/jmdict-simplified
+Cambios: coincidencia exacta de grafía y lectura, sentidos agrupados según sus
+restricciones y enlaces entre fichas. Versiones y huellas en manifest.json.
+Nivel orientativo: OpenJLPT cc55e75f14e911fa2ad6eb4d6fdfdf93e8779c40,
+atribuido por ese proyecto a Jonathan Waller.
+https://github.com/evanclan/OpenJLPT/blob/cc55e75f14e911fa2ad6eb4d6fdfdf93e8779c40/NOTICE.md
+
+Diagramas de 637 kanji: KanjiVG r20260714, Ulrich Apel, CC BY-SA 3.0.
+https://kanjivg.tagaini.net/
+https://creativecommons.org/licenses/by-sa/3.0/
+Adaptación: extracción a JSON de los paths, orden, coordenadas de los números
+y componentes; los SVG originales no se sirven. La adaptación conserva CC BY-SA 3.0.
+
+Ilustraciones originales generadas para la muestra. Sin licencia pública
+elegida para arte o software. Ninguno de los mockups se distribuye.
+Las preguntas, explicaciones y traducciones de esta muestra no han recibido
+revisión lingüística independiente. No atribuirlas a EDRDG ni a KanjiVG.

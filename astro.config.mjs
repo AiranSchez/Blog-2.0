@@ -11,13 +11,17 @@ import legacyRoutes from './src/data/blog-legacy-routes.json';
 export default defineConfig({
   vite: {
     plugins: [{
-      name: 'loglens-static-entry',
+      name: 'static-app-entries',
       configureServer(server) {
-        server.middlewares.use((req, _res, next) => {
-          // Vite dev does not resolve directory indexes in public/.
-          if (req.url && /^\/loglens\/?(?:\?|$)/.test(req.url)) {
-            req.url = req.url.replace(/^\/loglens\/?(?=\?|$)/, '/loglens/index.html');
+        server.middlewares.use((req, res, next) => {
+          // JaponesApp loads its data relative to the address, so it needs the final slash.
+          if (req.url && /^\/japonesapp(?=\?|$)/.test(req.url)) {
+            res.writeHead(307, { Location: req.url.replace('/japonesapp', '/japonesapp/') });
+            res.end();
+            return;
           }
+          // Vite dev does not resolve directory indexes in public/.
+          req.url = req.url?.replace(/^\/(loglens|japonesapp)\/?(?=\?|$)/, '/$1/index.html');
           next();
         });
       },
