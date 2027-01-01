@@ -24,16 +24,16 @@ for (const locale of locales) {
     await expect(page.locator(`footer a[href="/${locale}/blog/"]`)).toBeVisible();
   });
 
-  test(`${locale} home shows real article links, an episode and experience`, async ({ page }) => {
+  test(`${locale} home shows real article links, the paused podcast and experience`, async ({ page }) => {
     await page.goto(`/${locale}/`);
     const articles = page.locator(`#escritura li a[href^="/${locale}/blog/"]`);
     await expect(articles).toHaveCount(3);
     await expect(articles.first()).not.toBeEmpty();
     await expect(page.locator('#escucha h2')).toHaveText('La Techtulia');
-    await expect(page.locator('#escucha a[data-episode]')).toHaveAttribute('href', /^https:\/\/www.ivoox.com\//);
+    await expect(page.locator('#escucha')).toContainText('21');
+    await expect(page.locator(`#escucha a[href="/${locale}/podcast/"]`)).toBeVisible();
     await expect(page.locator('.career li')).toHaveCount(3);
     await expect(page.locator(`#trayectoria a[href="/${locale}/cv/#experiencia"]`)).toContainText('6');
-    await expect(page.locator('#escucha time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
     await expect(page.locator('.career time').first()).not.toBeEmpty();
     await expect(page.locator('[data-testimonial]')).toHaveCount(1);
     await expect(page.locator('main')).not.toContainText('Añade una recomendación');
@@ -68,10 +68,11 @@ test('roles with a description expand in place without moving the CV shortcut', 
   await expect(page.locator('#trayectoria a[href="/es/cv/#experiencia"]')).toBeVisible();
 });
 
-test('the home episode opens its real player only on request', async ({ page }) => {
+test('the latest episode opens its real player only on request', async ({ page }) => {
   await page.route('https://www.ivoox.com/**', route => route.fulfill({ body: '<title>iVoox test player</title>' }));
-  await page.goto('/es/');
-  const listen = page.locator('#escucha').getByRole('link', { name: 'Escuchar', exact: true });
+  await page.goto('/es/podcast/');
+  await expect(page.locator('.dos-podcast__status')).toContainText('En pausa');
+  const listen = page.locator('.dos-podcast__latest').getByRole('link', { name: 'Escuchar', exact: true });
   const playerUrl = await listen.getAttribute('href');
   const dialog = page.locator('[data-episode-modal]');
   await expect(dialog.locator('iframe')).toHaveCount(0);

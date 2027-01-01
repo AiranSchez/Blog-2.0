@@ -40,8 +40,8 @@ sistema; la preferencia se aplica antes de pintar el documento.
 ### Composición y movimiento
 
 - **Portada**: identidad entre Tenerife y Tokio → LogLens y JaponesApp →
-  cuaderno con una lectura destacada y dos recientes → bloque de La Techtulia
-  con portada original → perfil breve con idiomas → tres puestos recientes junto
+  cuaderno con una lectura destacada y dos recientes → franja compacta de La
+  Techtulia, en pausa → perfil breve con idiomas → tres puestos recientes junto
   a la recomendación → contacto. La apertura ofrece contacto y CV. El resto de
   puestos, las capacidades y la actividad de GitHub viven en el CV.
   El arranque y las aplicaciones siguen la referencia inicial; el resto no
@@ -56,11 +56,14 @@ sistema; la preferencia se aplica antes de pintar el documento.
   fecha, tema y tiempo de lectura. Siguen disponibles categoría, año, filtro
   por tema, paginación y RSS. En los artículos, los temas llevan al índice
   filtrado; el cuerpo y los comentarios no cambian.
-- **Podcast**: una portada y el episodio más reciente, seguidos de un archivo
-  cronológico agrupado por año. El reproductor se abre a petición; el enlace
-  también lleva a iVoox si JavaScript no está disponible.
+- **Podcast**: una portada con el aviso de que está en pausa y el episodio más
+  reciente, seguidos de un archivo cronológico agrupado por año. El reproductor
+  se abre a petición; el enlace también lleva a iVoox si JavaScript no está
+  disponible.
 - **CV**: expediente compacto con descargas a mano, índice de secciones,
-  experiencia en orden cronológico inverso y actividad pública de GitHub. No se alteran PDF ni JSON.
+  experiencia en orden cronológico inverso y actividad pública de GitHub. Las
+  descargas se regeneran con `scripts/generate-cv-artifacts.py` cuando cambia la
+  experiencia.
 
 - **Cabecera y pie**: retrato, nombre, navegación y herramientas; el pie conserva
   contacto, redes, legales y RSS. Drawer móvil, selector de idioma en la misma ruta

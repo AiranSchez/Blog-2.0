@@ -24,15 +24,15 @@ const playerData = (episode: PodcastEpisode) => ({
 
 const copy = {
   es: {
-    podcast: 'Podcast', lede: 'Conversaciones sobre tecnología, trabajo y las historias que aparecen entre ambos.',
+    podcast: 'Podcast', lede: 'Conversaciones sobre tecnología, trabajo y las historias que aparecen entre ambos.', status: 'En pausa: de momento no publicamos episodios nuevos.',
     latest: 'Último episodio', archive: 'Archivo de episodios', listen: 'Escuchar', close: 'Cerrar reproductor', empty: 'No hay episodios disponibles.',
   },
   en: {
-    podcast: 'Podcast', lede: 'Conversations about technology, work and the stories that come up between them.',
+    podcast: 'Podcast', lede: 'Conversations about technology, work and the stories that come up between them.', status: 'On a break: we are not releasing new episodes for now.',
     latest: 'Latest episode', archive: 'Episode archive', listen: 'Listen', close: 'Close player', empty: 'No episodes are available.',
   },
   ja: {
-    podcast: 'ポッドキャスト', lede: 'テクノロジーや仕事、その間から生まれる話を交わすポッドキャストです。',
+    podcast: 'ポッドキャスト', lede: 'テクノロジーや仕事、その間から生まれる話を交わすポッドキャストです。', status: '現在休止中です。新しいエピソードの公開予定は今のところありません。',
     latest: '最新エピソード', archive: 'エピソード一覧', listen: '聴く', close: 'プレーヤーを閉じる', empty: '公開されているエピソードはありません。',
   },
 }[lang];
@@ -47,6 +47,7 @@ const copy = {
           <p>{copy.podcast}</p>
           <h1>La Techtulia</h1>
           <p>{copy.lede}</p>
+          <p class="dos-podcast__status">{copy.status}</p>
         </div>
       </header>
 

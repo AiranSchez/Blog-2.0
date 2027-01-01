@@ -42,11 +42,10 @@ html.contrast {
   text-underline-offset: .2em;
 }
 
-/* Portada: la pieza más reciente abre el cuaderno; el disco señala el bloque de escucha. */
+/* Portada: la pieza más reciente abre el cuaderno; el podcast, en pausa, queda en una franja. */
 .dos-reading {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 5.2vw, 6rem);
+  gap: clamp(1.5rem, 3vw, 3rem);
   margin-block: clamp(3rem, 5.5vw, 6rem) 0;
   padding-block: clamp(1.5rem, 3vw, 3rem);
   border-top: 1.5px solid var(--ink);
@@ -71,6 +70,14 @@ html.contrast {
   margin: 0;
   list-style: none;
 }
+
+.dos-posts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 5.2vw, 6rem);
+}
+.dos-posts__lead { grid-row: 1 / span 2; }
 
 .dos-posts li {
   padding: clamp(.875rem, 1.4vw, 1.4rem) 0;
@@ -98,36 +105,21 @@ html.contrast {
 }
 
 .dos-home-podcast {
-  align-self: start;
-  padding: clamp(1.25rem, 2.5vw, 2.75rem);
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1rem, 2vw, 2rem);
+  padding: 1rem clamp(1rem, 2vw, 2rem) 1rem 1rem;
 }
 
 .dos-home-podcast :focus-visible,
 .dos-podcast__edition :focus-visible { outline-color: var(--dos-broadcast-link); }
 
-.dos-home-podcast__label { margin: 0 0 1rem; font-size: .9rem; }
-
-.dos-home-podcast__identity {
-  display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
-  align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-}
-
-.dos-home-podcast__identity img { width: 100%; height: auto; }
-.dos-home-podcast__identity h2 { font-size: clamp(1.75rem, 2.5vw, 2.75rem); }
-.dos-home-podcast__episode {
-  margin-top: 1.25rem;
-  padding-top: .9rem;
-  border-top: 1px solid var(--dos-broadcast-rule);
-}
-.dos-home-podcast__episode p { margin: 0; }
-.dos-home-podcast__episode p:first-child { margin-bottom: .45rem; font-weight: 600; }
-.dos-home-podcast__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.25rem; }
-.dos-home-podcast__actions .dos-link { color: var(--dos-broadcast-link); }
-.dos-home-podcast__actions .btn { border-color: var(--dos-broadcast-link); background: var(--dos-broadcast-link); color: var(--dos-broadcast-bg); }
-.dos-home-podcast__actions .btn:hover { border-color: var(--dos-broadcast-ink); background: var(--dos-broadcast-ink); }
-.dos-home-podcast__actions .dos-link:hover { color: var(--dos-broadcast-ink); }
+.dos-home-podcast img { width: 100%; height: auto; }
+.dos-home-podcast h2 { font-size: clamp(1.5rem, 1.9vw, 2rem); }
+.dos-home-podcast p { margin: .35rem 0 0; }
+.dos-home-podcast .dos-link { color: var(--dos-broadcast-link); }
+.dos-home-podcast .dos-link:hover { color: var(--dos-broadcast-ink); }
 
 .dos-home .scene { width: var(--dos-width); padding-block: var(--dos-section-space); border-top: 1.5px solid var(--ink); }
 .dos-home .scene__title {
@@ -420,7 +412,8 @@ html.contrast {
   .dos-podcast__edition,
   .dos-cv__layout { grid-template-columns: minmax(0, 1fr); }
   .dos-reading { gap: 1.5rem; }
-  .dos-home-podcast__identity { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }
+  .dos-posts { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .dos-posts__lead { grid-row: auto; }
   .dos-podcast__latest { border-inline-start: 0; border-top: 1px solid var(--dos-broadcast-rule); }
   .dos-podcast__masthead { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
   .dos-cv__index { position: static; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; border-bottom: 1px solid var(--rule); }
@@ -440,10 +433,11 @@ html.contrast {
   .dos-podcast__year li { grid-template-columns: minmax(0, 1fr); }
   .dos-podcast__year .dos-play { justify-self: start; }
   .dos-podcast__masthead { grid-template-columns: minmax(0, 5rem) minmax(0, 1fr); }
+  .dos-home-podcast { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .dos-home-podcast .dos-link { grid-column: 2; justify-self: start; }
 }
 
 @media (max-width: 24rem) {
-  .dos-home-podcast__identity { grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr); }
   .dos-podcast__masthead h1 { font-size: 2.125rem; }
   .dos-blog .index-filter__tab span { display: none; }
 }
